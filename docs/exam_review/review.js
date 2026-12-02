@@ -1,3 +1,18 @@
+/* review.js -- the exam-review question browser.  Part of lecture-deck; vendored
+   into the projects that teach with it (see bin/vendor --set review).
+
+   THE TOOL, NOT THE CONTENT.  This file knows nothing about any course.  It is
+   handed two JSON files beside the page that loads it -- ./data/topics_flat.json
+   and ./data/question_bank.json -- and renders whatever is in them.  The banks,
+   the topics and the index.html that names them belong to the course repository;
+   this file and review.css belong here, the same split deck.js has from a deck.
+
+   TWO VIEWS.  The home view is three columns: topics, topic metadata, question.
+   PRESENTER MODE (the "Present" button, or F) is for showing one question to a
+   room: full screen, large type, question and answers on the left, explanation
+   on the right, Escape to come back.  + and - size the type for the room you
+   are in, and the size is remembered. */
+
 
 
 const root = document.getElementById("biocad-review-app");
@@ -323,7 +338,7 @@ function makeState(topics, bank) {
     tabs,
     activeTopicSlug: firstSlug,
     questionIndex: 0,
-    panelExpanded: false,
+    presenting: false,
     revealed: false,
     selectedKey: null,
     copied: false,
@@ -399,19 +414,13 @@ function render(state) {
     })
     .join("");
 
-  const questionNav = qs.length
-    ? `
-      <div class="biocad-row" style="gap:0.6rem; align-items:center">
-        <button class="biocad-btn" data-action="prevQ" ${state.questionIndex <= 0 ? "disabled" : ""}>Prev</button>
-        <button class="biocad-btn" data-action="nextQ" ${state.questionIndex >= qs.length - 1 ? "disabled" : ""}>Next</button>
-        <button class="biocad-btn" data-action="toggleExpand">${state.panelExpanded ? "Exit" : "Expand"}</button>
-      </div>
-    `
-    : `
-      <div class="biocad-row" style="gap:0.6rem; align-items:center">
-        <button class="biocad-btn" data-action="toggleExpand">${state.panelExpanded ? "Exit" : "Expand"}</button>
-      </div>
-    `;
+  const navButtons = `
+    <button class="biocad-btn" data-action="prevQ" ${!qs.length || state.questionIndex <= 0 ? "disabled" : ""}>Prev</button>
+    <button class="biocad-btn" data-action="nextQ" ${!qs.length || state.questionIndex >= qs.length - 1 ? "disabled" : ""}>Next</button>
+    <button class="biocad-btn" data-action="togglePresent">${state.presenting ? "Exit" : "Present"}</button>
+  `;
+
+  const questionNav = `<div class="biocad-row" style="gap:0.6rem; align-items:center">${navButtons}</div>`;
 
   const topicMetaPanel = `
     <div class="biocad-answer" style="margin-top:0.35rem">
@@ -484,69 +493,87 @@ function render(state) {
     `
     : "";
 
-  const layoutGridStyle = state.panelExpanded
-    ? "display:block;"
-    : "display:grid; grid-template-columns: 440px 520px 1fr; gap:1rem; align-items:start";
+  // PRESENTER MODE.  A tree of its own, not the home grid with columns hidden:
+  // the room view wants different proportions (question left, explanation right)
+  // and its own scroll regions.  Expressing that as overrides on the three-column
+  // grid is how the old "Expand" ended up a 1400px card at reading type.
+  if (state.presenting) {
+    const explanation = state.revealed
+      ? explanationPanel
+      : `<div class="biocad-answer biocad-muted" style="margin-top:0.35rem">Pick an answer, or press its letter.</div>`;
 
-  const leftColStyle = state.panelExpanded ? "display:none;" : "";
-  const midColStyle = state.panelExpanded ? "display:none;" : "";
-
-  const rightColStyle = state.panelExpanded
-    ? "position:fixed; inset:0; z-index:9999; background:var(--biocad-bg, #f5f5f7); padding:0.75rem; overflow:auto;"
-    : "";
-
-  const rightCardStyle = state.panelExpanded
-    ? "padding:1rem; width:min(1400px, 100%); max-width:1400px; margin:0 auto; min-height:calc(100vh - 1.5rem); border-radius:12px;"
-    : "padding:1rem";
-
-  root.innerHTML = `
-    <div style="max-width:none">
-      <div style="${layoutGridStyle}">
-        <div class="biocad-col-left" style="${leftColStyle}">
-          <div class="biocad-card" style="padding:1rem">
-            <div class="biocad-muted biocad-small">Topics (1–${state.tabs.length})</div>
-            <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.5rem">
-              ${leftTabsHtml}
-            </div>
-          </div>
+    root.innerHTML = `
+      <div class="biocad-present">
+        <div class="biocad-present-bar">
+          ${qProgress ? `<div class="biocad-pill">${esc(qProgress)}</div>` : ``}
+          <div class="biocad-present-topic">${esc(topicTitle)}</div>
+          <div class="grow"></div>
+          ${navButtons}
         </div>
-
-        <div class="biocad-col-mid" style="${midColStyle}">
-          <div class="biocad-card" style="padding:1rem">
-            <div class="biocad-muted biocad-small">Topic metadata</div>
-            ${topicMetaPanel}
+        <div class="biocad-present-body">
+          <div class="biocad-present-col">
+            <div class="biocad-muted biocad-small">Question</div>
+            ${questionPanel}
+            ${answersPanel}
           </div>
-        </div>
-
-        <div class="biocad-col-right" style="${rightColStyle}">
-          <div class="biocad-card" style="${rightCardStyle}">
-            <div class="biocad-row" style="gap:0.6rem; align-items:center; margin-bottom:0.75rem">
-              ${qProgress ? `<div class="biocad-pill">${esc(qProgress)}</div>` : ``}
-              <div class="grow"></div>
-              ${questionNav}
-            </div>
-
-            <div>
-              <div class="biocad-muted biocad-small">Question</div>
-              ${questionPanel}
-            </div>
-
-            <div style="margin-top:1rem">
-              <div class="biocad-muted biocad-small">Answers</div>
-              ${answersPanel}
-            </div>
-
-            ${state.revealed ? `
-              <div style="margin-top:1rem">
-                <div class="biocad-muted biocad-small">Explanation</div>
-                ${explanationPanel}
-              </div>
-            ` : ""}
+          <div class="biocad-present-col">
+            <div class="biocad-muted biocad-small">Explanation</div>
+            ${explanation}
           </div>
         </div>
       </div>
-    </div>
-  `;
+    `;
+  } else {
+    root.innerHTML = `
+      <div style="max-width:none">
+        <div style="display:grid; grid-template-columns: 440px 520px 1fr; gap:1rem; align-items:start">
+          <div class="biocad-col-left">
+            <div class="biocad-card" style="padding:1rem">
+              <div class="biocad-muted biocad-small">Topics (1\u2013${state.tabs.length})</div>
+              <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.5rem">
+                ${leftTabsHtml}
+              </div>
+            </div>
+          </div>
+
+          <div class="biocad-col-mid">
+            <div class="biocad-card" style="padding:1rem">
+              <div class="biocad-muted biocad-small">Topic metadata</div>
+              ${topicMetaPanel}
+            </div>
+          </div>
+
+          <div class="biocad-col-right">
+            <div class="biocad-card" style="padding:1rem">
+              <div class="biocad-row" style="gap:0.6rem; align-items:center; margin-bottom:0.75rem">
+                ${qProgress ? `<div class="biocad-pill">${esc(qProgress)}</div>` : ``}
+                <div class="grow"></div>
+                ${questionNav}
+              </div>
+
+              <div>
+                <div class="biocad-muted biocad-small">Question</div>
+                ${questionPanel}
+              </div>
+
+              <div style="margin-top:1rem">
+                <div class="biocad-muted biocad-small">Answers</div>
+                ${answersPanel}
+              </div>
+
+              ${state.revealed ? `
+                <div style="margin-top:1rem">
+                  <div class="biocad-muted biocad-small">Explanation</div>
+                  ${explanationPanel}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   if (window.Prism && typeof window.Prism.highlightAllUnder === "function") {
     window.Prism.highlightAllUnder(root);
   }
@@ -570,10 +597,8 @@ function render(state) {
     render(state);
   });
 
-  root.querySelector('[data-action="toggleExpand"]')?.addEventListener("click", () => {
-    state.panelExpanded = !state.panelExpanded;
-    document.body.style.overflow = state.panelExpanded ? "hidden" : "";
-    render(state);
+  root.querySelector('[data-action="togglePresent"]')?.addEventListener("click", () => {
+    setPresenting(state, !state.presenting);
   });
 
 
@@ -634,9 +659,69 @@ function runSelfTest(state) {
     selectedKey: qs[0].answer,
     bag: qs,
   });
-  assert(prompt.includes("How can I help you?"), "Gemini prompt missing required line");
+  // This asserted on a sentence buildPrompt had stopped emitting, so ?selftest=1
+  // failed on every bank regardless of the bank -- the check could not pass, and
+  // a check that cannot pass is not checking the data.  Assert what the prompt
+  // is actually for instead: the instruction, and the question carried into it.
+  assert(prompt.includes("You are assisting a student"), "prompt lost its instruction line");
+  assert(prompt.includes(String(qs[0].question).slice(0, 40)), "prompt does not carry the question");
+  assert(prompt.includes(topicMeta.title ?? ""), "prompt does not carry the topic");
 
   console.log("SELFTEST: PASS");
+}
+
+// ---------------------------------------------------------------------------
+// PRESENTER MODE
+//
+// The class sees this on a projector, so the two things that matter are the
+// size of the type and how much of the screen it gets.  Both are handled here
+// rather than in render(): the scale lives on <html> so every rem in review.css
+// follows it, and the browser's own full screen is asked for on the way in.
+//
+// Leaving full screen IS leaving presenter mode.  The browser swallows Escape
+// to exit its full screen, so a key handler alone would strand the page in the
+// room view with the chrome back; listening to fullscreenchange is what makes
+// Escape behave the way the button says it does.
+
+const SCALE_KEY = "lecture-deck.review.presentScale";
+const SCALE_MIN = 14;
+const SCALE_MAX = 48;
+
+let PRESENT_SCALE = (() => {
+  try {
+    const n = Number(window.localStorage.getItem(SCALE_KEY));
+    if (Number.isFinite(n) && n >= SCALE_MIN && n <= SCALE_MAX) return n;
+  } catch {}
+  return 24;
+})();
+
+function applyPresentScale() {
+  document.documentElement.style.setProperty("--present-root", `${PRESENT_SCALE}px`);
+}
+
+function setPresentScale(state, px) {
+  PRESENT_SCALE = Math.max(SCALE_MIN, Math.min(SCALE_MAX, px));
+  try { window.localStorage.setItem(SCALE_KEY, String(PRESENT_SCALE)); } catch {}
+  applyPresentScale();
+}
+
+function setPresenting(state, on) {
+  if (state.presenting === on) return;
+  state.presenting = on;
+  document.documentElement.classList.toggle("review-presenting", on);
+  applyPresentScale();
+  if (on) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+  render(state);
+}
+
+function installFullscreenHandler(state) {
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && state.presenting) setPresenting(state, false);
+  });
 }
 
 function installKeyHandler(state) {
@@ -660,11 +745,20 @@ function installKeyHandler(state) {
     }
 
     if (k === "escape") {
-      if (state.panelExpanded) {
-        state.panelExpanded = false;
-        document.body.style.overflow = "";
-        render(state);
-      }
+      if (state.presenting) setPresenting(state, false);
+      return;
+    }
+
+    if (k === "f") {
+      setPresenting(state, !state.presenting);
+      return;
+    }
+
+    // Size the type for the room.  A projector at the back of Stanley 105 and a
+    // laptop on a desk are not the same reading distance, and the right answer
+    // is the one the person at the front picks, so it is a control, not a guess.
+    if (state.presenting && (ev.key === "+" || ev.key === "=" || ev.key === "-")) {
+      setPresentScale(state, PRESENT_SCALE + (ev.key === "-" ? -2 : 2));
       return;
     }
 
@@ -715,6 +809,7 @@ async function main() {
     }
 
     installKeyHandler(state);
+    installFullscreenHandler(state);
 
     if (SELFTEST) runSelfTest(state);
 
