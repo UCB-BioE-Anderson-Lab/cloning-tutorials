@@ -63,7 +63,7 @@ We use [clasp](https://github.com/google/clasp) to sync local code with Google A
 
 ## Notes
 
-- The web app must be deployed with **"Anyone with a Google account"** access for cross-campus compatibility. Identity does not come from that ACL — see below.
+- The web app is deployed with **"Anyone"** access (`"access": "ANYONE_ANONYMOUS"` in appsscript.json; corrected 2026-12-02, this line used to say "Anyone with a Google account", which the deployed config does not set). Identity does not come from that ACL — see below.
 - **Identity comes only from a verified Google ID token.** `Processor.js` calls
   `verifyIdToken_`, and a token that does not verify — or no token at all — means the
   submission is not recorded, no wetlab ID is allocated and no mail is sent. There is
@@ -110,3 +110,46 @@ Each of these has already cost someone real time.
 
 ---
 Maintained as part of the **SynBio Project Tutorials**.
+## Carried from Claude's memory notes, 2026-12-02
+
+Claude Code's per-folder memory notes are switched off on Chris's new Mac (cortex spec, log/cocoon/2026-11-25-SPEC-new-mac.md § M). These were the notes about this folder; they live here now, where every session reads them.
+
+### apps-script-deploy
+
+The tutorials Apps Script web app is pinned to a numbered version; clasp push alone changes nothing for students
+
+The student-facing `/exec` URL is hardcoded in `docs/js/launch-apps-script.js` and
+its deployment is pinned to a **numbered version**, not `@HEAD`. So `clasp push`
+alone changes nothing for students — it only moves project HEAD.
+
+Deploy: `clasp push` from a checkout that actually contains the change, then
+`clasp create-deployment -i AKfycbwcs5BoLXZFa-jgZpYtwKc2galvKAjamrl9xR_U5-sNQFL_pnXV7d69TWhAzg446Ow -d "<desc>"`.
+The `-i` is required; a bare `create-deployment` mints a new URL the site never calls.
+Rollback is the same command with `-V <old version>`, same URL, under a minute.
+
+**How this went wrong on 2025-09-03:** the push was run from the main checkout,
+which was sitting on `lectures/140L-dna-enzymes` and did not have the fix. That
+published version 52 labelled "verified identity required" containing the *old*
+code. Always `clasp pull --versionNumber <n>` into a scratch dir and diff against
+the intended source before believing a deploy landed. Version labels lie; content
+doesn't. See [[clasp-branch-trap]].
+
+**A deploy silently resets web-app access (2026-09-07).** Creating a deployment
+from the CLI sets *Who has access* back to **"Anyone with Google account"**,
+regardless of `webapp.access` in `appsscript.json` — verified with the manifests
+byte-identical (`ANYONE_ANONYMOUS`) on both sides. That setting is fatal here:
+`/exec` answers the site's cross-origin JSONP call with a 302 to
+accounts.google.com, the callback never fires, and every submission dies on the
+client timeout with "JSONP timeout". The manifest is *not* the source of truth
+for this field; the deployment is.
+
+So after **every** deploy: reopen Deploy > Manage deployments > pencil, set
+*Who has access* to **Anyone**, and Deploy again. Then verify from outside the
+browser session, because a signed-in tab can mask it:
+
+    curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' '<exec-url>'
+
+`200` with an empty redirect is healthy. A `302` to `accounts.google.com/ServiceLogin`
+means access reverted. Answering "No" to clasp's *"Manifest file has been updated,
+push and overwrite?"* does **not** avoid this — the deploy still runs and still
+resets access.

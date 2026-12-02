@@ -371,3 +371,65 @@ next key press, so you get one brief flash per section change.)
 Presenter view (P), the text channels (W), the elapsed timer, and the Speak
 toggle all persist across section changes via sessionStorage. The timer
 starts on the first section you open and keeps running for the whole lecture.
+
+=== Carried from Claude's memory notes, 2026-12-02 ===
+
+Claude Code's per-folder memory notes are switched off on Chris's new Mac (cortex spec, log/cocoon/2026-11-25-SPEC-new-mac.md § M). These were the notes about this folder; they live here now, where every session reads them.
+
+--- lecture-folder-numbering ---
+
+140L lecture folders — 01-05 run one behind course numbers; from 08-whole-cell on, folder number = lecture number
+
+The 140L course has an intro lecture that was never converted, so folders 01-dna-enzymes through 05-parts are one behind the course lecture numbers (Parts is course lecture 6). On 2026-10-18 JCA chose to start correcting it with Whole-Cell Analysis: its folder is 08-whole-cell (course lecture 8). 06 (Practices) was unpublished; Practices is course lecture 7.
+
+**Why:** JCA wants folder number = course lecture number going forward, but explicitly said leave the earlier folders as they are for now.
+**How to apply:** Name any new lecture folder by its course lecture number (see docs/lectures/140L/index.html for the numbers). Do not renumber 01-05 unless asked.
+
+--- neb-catalog-frame ---
+
+How the 140L enzymes lecture is framed — NEB catalog down to the atom, but selectively
+
+The BioE 140L "DNA Manipulation Enzymes" lecture explains the NEB catalog
+down to the atom. NEB property tables are reproduced verbatim on purpose —
+the deck is rooted in the catalog students actually order from, and then
+explains what each entry means and why it matters.
+
+Coverage is deliberately SELECTIVE, not exhaustive. Chris does not explain
+every row of every table; he explains the parts relevant to specific use
+cases, especially common trip-ups. The exemplar he gave: Kunkel mutagenesis
+and T4 DNA polymerase are in the deck because picking the wrong polymerase
+makes the method silently fail. Organization stays by enzyme type, and the
+level of chemical detail stays high.
+
+**Why:** I twice proposed a slide per table row; both times he corrected the
+frame. A table row is not a reason to make a slide — a week of someone's
+lost work is.
+
+**How to apply:** When adding slides, rank candidates by what costs a
+student a week, not by what completes the table. See [[slide-style-guide]]
+and [[dna-half-barb]].
+
+--- recurring-topics-scope ---
+
+Topics that recur across the course get scoped to one job per deck; don't restructure a deck because a topic is on the bench that week
+
+Some 140L topics are revisited many times across the course — promoter
+libraries are the clearest case (pP6, BestP, Plib, TPjoin, and again in
+Combinatorial Methods). For these, a single deck only has to do its own
+job with the topic, once. Do not propose reordering a deck to put a
+recurring topic up front on the grounds that it is what the students have
+in their hands that week.
+
+**Why:** JCA, on a proposal to move Part Families to the opening of the
+Parts deck: "we talk about promoter libraries off and on throughout the
+course. We revisit it many times. Just focus on its location in the flow
+of this talk." Topicality is not a structural argument; the deck's own
+logic is.
+
+**How to apply:** place a section by what it depends on. Part Families
+cannot precede the promoter section that defines a promoter, or the RBS
+section whose context-dependence it pays off. Where a recurring topic is
+genuinely live in lab, the right use of it is as the *worked case* inside
+the section it already belongs to — open on their own data — not as a
+reason to move the section. See [[slide-prose-precision]] and
+[[neb-catalog-frame]] for the related standing rules on framing.
