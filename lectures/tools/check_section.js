@@ -107,7 +107,8 @@ function inkBox(buf){
     if (junk.length) chan.push({step:k, sample:junk[0].match(/.{0,30}(&[a-z]+;|&#\d+;|\\u....).{0,20}/)[0]});
 
     const shot = path.join(OUT, String(k).padStart(3,'0') + '.png');
-    const buf = await page.screenshot({path:shot});
+    // Puppeteer >= 23 returns a Uint8Array, not a Buffer; pngjs needs a Buffer.
+    const buf = Buffer.from(await page.screenshot({path:shot}));
     if (!PNG) continue;
     const b = inkBox(buf);
     if (!b || b === 'GROUND') continue;
