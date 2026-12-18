@@ -35,11 +35,11 @@ topic: Separating instrument sensitivity from circuit threshold
 question: |
   When is it true that a biosensor's detection limit can be improved with a better plate reader?
 choices:
-  A: Always, since detection limit is a property of the measurement
-  B: Never, since instrument sensitivity affects no measurement at all
-  C: Only for enzymatic reporters, and not for fluorescent ones
-  D: Only when the reporter sits on a high copy number plasmid
-  E: When the signal is too faint to read, not when the circuit is silent
+  A: When the circuit does not respond at the concentration tested
+  B: When the repressor binds the ligand too weakly to register it
+  C: When an enzymatic reporter is used in place of a fluorescent one
+  D: When the reporter sits on a high copy number plasmid
+  E: When the signal is real but too faint for the instrument to resolve
 answer: E
 explanation: |
   Two different limits wear the same name. If the circuit does respond but the output falls below what the instrument can resolve, better optics help; if the repressor does not register the ligand at that concentration there is no signal to amplify and the instrument is irrelevant. The reporter chemistry and the copy number do not decide which of the two limits is binding.

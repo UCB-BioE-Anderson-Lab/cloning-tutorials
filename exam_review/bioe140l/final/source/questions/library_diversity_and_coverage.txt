@@ -25,14 +25,14 @@ question: |
   H = A, C or T                          K = G or T     M = A or C
   </pre>
 choices:
-  A: N and N, since 4 x 4 is 16
-  B: N and S, since 4 x 2 is 16
-  C: W and W, since 2 x 2 is 16
-  D: N and D, since 4 x 3 is 16
-  E: H and H, since 3 x 3 is 16
+  A: N and N
+  B: N and S
+  C: W and W
+  D: N and D
+  E: H and H
 answer: A
 explanation: |
-  N stands for all four bases, so two N positions give four times four. The others state their own arithmetic correctly but reach 8, 4, 12 and 9 rather than 16, so the work is in knowing how many bases each letter covers: N is four, D and H and V and B are three, and the rest are two.
+  N stands for all four bases, so two N positions give four times four, which is sixteen. The other pairs give eight, four, twelve and nine, so the work is in knowing how many bases each letter covers: N is four, D and H and V and B are three, and the rest are two.
 ---
 slug: nnk_versus_nnn_codon_choice
 difficulty: easy
@@ -59,7 +59,7 @@ choices:
   B: The plasmid copy number maintained within each cell
   C: The sequencing depth used to check the library
   D: The synthesis scale of the degenerate oligo
-  E: The transformation, since colonies bound distinct clones
+  E: The transformation into competent cells
 answer: E
 explanation: |
   The DNA coming off a synthesizer and through PCR contains far more distinct molecules than any design calls for. What you can clone, grow and assay is bounded by how many independent transformants you obtain, which is why library construction is reported in transformants. Cycles amplify copies rather than variety, copy number is copies per cell rather than variants per library, and ordinary synthesis yields picomoles of molecules.

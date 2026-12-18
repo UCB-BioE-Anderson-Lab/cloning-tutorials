@@ -21,14 +21,14 @@
       "topic": "Working backward from a target diversity",
       "question": "Using the degeneracy codes below, you want exactly 16 variants from two degenerate positions. Which pair of codes gives that?\n<pre>\nN = A, C, G or T     B = C, G or T     S = G or C     R = A or G\nV = A, C or G        D = A, G or T     W = A or T     Y = C or T\nH = A, C or T                          K = G or T     M = A or C\n</pre>\n",
       "choices": {
-        "A": "N and N, since 4 x 4 is 16",
-        "B": "N and S, since 4 x 2 is 16",
-        "C": "W and W, since 2 x 2 is 16",
-        "D": "N and D, since 4 x 3 is 16",
-        "E": "H and H, since 3 x 3 is 16"
+        "A": "N and N",
+        "B": "N and S",
+        "C": "W and W",
+        "D": "N and D",
+        "E": "H and H"
       },
       "answer": "A",
-      "explanation": "N stands for all four bases, so two N positions give four times four. The others state their own arithmetic correctly but reach 8, 4, 12 and 9 rather than 16, so the work is in knowing how many bases each letter covers: N is four, D and H and V and B are three, and the rest are two."
+      "explanation": "N stands for all four bases, so two N positions give four times four, which is sixteen. The other pairs give eight, four, twelve and nine, so the work is in knowing how many bases each letter covers: N is four, D and H and V and B are three, and the rest are two."
     },
     {
       "slug": "nnk_versus_nnn_codon_choice",
@@ -55,7 +55,7 @@
         "B": "The plasmid copy number maintained within each cell",
         "C": "The sequencing depth used to check the library",
         "D": "The synthesis scale of the degenerate oligo",
-        "E": "The transformation, since colonies bound distinct clones"
+        "E": "The transformation into competent cells"
       },
       "answer": "E",
       "explanation": "The DNA coming off a synthesizer and through PCR contains far more distinct molecules than any design calls for. What you can clone, grow and assay is bounded by how many independent transformants you obtain, which is why library construction is reported in transformants. Cycles amplify copies rather than variety, copy number is copies per cell rather than variants per library, and ordinary synthesis yields picomoles of molecules."
@@ -201,7 +201,7 @@
       "slug": "reading_lowercase_tails_in_a_construction_oligo",
       "difficulty": "medium",
       "topic": "Reading a construction oligo and its tails",
-      "question": "A file digests a product with NheI (GCTAGC) and SalI (GTCGAC). The forward oligo reads CAACTgctagcAAAGHDWCCTNRAAGGcatgaccgaaaccgtttctcg. What is the lowercase gctagc?\n",
+      "question": "A construction file digests a PCR product with NheI (GCTAGC) and SalI (GTCGAC). The forward oligo reads CAACTgctagcAAAGHDWCCTNRAAGGcatgaccgaaaccgtttctcg. What is the lowercase gctagc?\n",
       "choices": {
         "A": "The NheI site, added as a tail for cutting",
         "B": "The ribosome binding site for the downstream gene",
@@ -210,7 +210,7 @@
         "E": "The degenerate region that makes the library"
       },
       "answer": "A",
-      "explanation": "By convention in these files the lowercase runs mark sequence added by the oligo rather than copied from the template, and GCTAGC is the NheI recognition sequence. The CAACT in front of it is the short flank the enzyme needs in order to cut near the end of a fragment. The degenerate region is the GHDW and NR stretch further along, the annealing region is the 3' end that matches the template, and nothing here is a spacer without function."
+      "explanation": "By convention in a construction file the lowercase runs mark sequence added by the oligo rather than copied from the template, and GCTAGC is the NheI recognition sequence. The CAACT in front of it is the short flank the enzyme needs in order to cut near the end of a fragment. The degenerate region is the GHDW and NR stretch further along, the annealing region is the 3' end that matches the template, and nothing here is a spacer without function."
     },
     {
       "slug": "soeing_places_diversity_at_a_junction",
@@ -492,14 +492,14 @@
       "topic": "Recognizing a library small enough to screen",
       "question": "Some libraries, such as ribosome binding site libraries, are not too big to screen. What makes that true?\n",
       "choices": {
-        "A": "Ribosome binding sites carry no real sequence diversity",
-        "B": "Such libraries cannot be selected, leaving screening only",
-        "C": "Expression can never be coupled to the survival of a cell",
-        "D": "Screening is practical only for libraries built by EIPCR",
+        "A": "Fluorescence is a fast readout, so many clones can be assayed",
+        "B": "Such libraries lose most of their diversity during the ligation",
+        "C": "Expression is difficult to couple to the survival of a cell",
+        "D": "Libraries built by EIPCR yield few transformants",
         "E": "A short degenerate region keeps the diversity in the hundreds"
       },
       "answer": "E",
-      "explanation": "An RBS library with a handful of degenerate positions has a diversity in the hundreds or low thousands, so a plate of picked colonies samples enough of it to be informative. That decision is made from the theoretical diversity during design, which is why you calculate it before you build. Expression is readily coupled to a selectable marker, so selection remains available, and the construction method has no bearing on the scale."
+      "explanation": "An RBS library with a handful of degenerate positions has a diversity in the hundreds or low thousands, so a plate of picked colonies samples enough of it to be informative. That decision is made from the theoretical diversity during design, which is why you calculate it before you build. A fast readout raises how many clones you can get through, but what makes a screen adequate here is that there are few enough members to cover. Expression is readily coupled to a selectable marker, so selection remains available, and the construction method has no bearing on the scale."
     },
     {
       "slug": "diversity_calculation_precedes_the_choice",
@@ -1113,7 +1113,7 @@
       "slug": "local_versus_global_optimum",
       "difficulty": "medium",
       "topic": "Understanding what the landscape picture claims",
-      "question": "Directed evolution is drawn as a climber taking small steps up one hill from partway up its slope. What does that assert?\n",
+      "question": "Directed evolution is often pictured as a climber taking small steps up one hill, starting partway up its slope. What does that picture assert?\n",
       "choices": {
         "A": "That the method is guaranteed to find the highest point",
         "B": "That the landscape must have one peak for this to work",
@@ -1252,11 +1252,11 @@
       "topic": "Separating instrument sensitivity from circuit threshold",
       "question": "When is it true that a biosensor's detection limit can be improved with a better plate reader?\n",
       "choices": {
-        "A": "Always, since detection limit is a property of the measurement",
-        "B": "Never, since instrument sensitivity affects no measurement at all",
-        "C": "Only for enzymatic reporters, and not for fluorescent ones",
-        "D": "Only when the reporter sits on a high copy number plasmid",
-        "E": "When the signal is too faint to read, not when the circuit is silent"
+        "A": "When the circuit does not respond at the concentration tested",
+        "B": "When the repressor binds the ligand too weakly to register it",
+        "C": "When an enzymatic reporter is used in place of a fluorescent one",
+        "D": "When the reporter sits on a high copy number plasmid",
+        "E": "When the signal is real but too faint for the instrument to resolve"
       },
       "answer": "E",
       "explanation": "Two different limits wear the same name. If the circuit does respond but the output falls below what the instrument can resolve, better optics help; if the repressor does not register the ligand at that concentration there is no signal to amplify and the instrument is irrelevant. The reporter chemistry and the copy number do not decide which of the two limits is binding."
@@ -1828,7 +1828,7 @@
       "slug": "the_two_step_shape",
       "difficulty": "easy",
       "topic": "Recognizing the shape of an in vitro assay",
-      "question": "Every in vitro assay in this course has the same two steps. What are they?\n",
+      "question": "An in vitro assay, whatever is being measured, has the same two-step shape. What are the two steps?\n",
       "choices": {
         "A": "Grow the culture to saturation, then read the optical density",
         "B": "Purify the component of interest, then observe what you purified",
@@ -1837,7 +1837,7 @@
         "E": "Sequence the construct, then confirm it matches the design"
       },
       "answer": "B",
-      "explanation": "First you separate the thing you care about from everything else, which destroys the cells and is why these are called in vitro assays, and then you look at its activity, its structure, or simply how much of it there is. The first half of the problem is the purifying and the second half is the looking, and nearly every method in the lecture is one or the other."
+      "explanation": "First you separate the thing you care about from everything else, which destroys the cells and is why these are called in vitro assays, and then you look at its activity, its structure, or simply how much of it there is. The first half of the problem is the purifying and the second half is the looking, and nearly every in vitro method is one or the other."
     },
     {
       "slug": "methanol_extraction_selects_small_molecules",
@@ -2606,13 +2606,13 @@
       "question": "Roughly how long must a barcode be to label a library of about a billion members?\n",
       "choices": {
         "A": "About 15 bases, since 4^15 is on the order of 10^9",
-        "B": "About 9 bases, since 9 x 4 is close to 10^9",
-        "C": "About 30 bases, since each base labels two members",
-        "D": "About 20 bases, since 20^4 is on the order of 10^9",
-        "E": "About 5 bases, since 4^5 covers a billion sequences"
+        "B": "About 9 bases, one position for each power of ten",
+        "C": "About 30 bases, since a barcode is read from both ends",
+        "D": "About 20 bases, the usual length of a synthesized primer",
+        "E": "About 4 bases, one for each of the four bases available"
       },
       "answer": "A",
-      "explanation": "The number of distinct barcodes is four raised to the length, so a billion needs about fifteen bases because four to the fifteenth is around a billion. This is the same product-across-positions arithmetic as library diversity, applied to a tag rather than to a design. Multiplying the length by four, or raising the length to the fourth power, both invert the roles of base count and position count."
+      "explanation": "The number of distinct barcodes is four raised to the length, so a billion needs about fifteen bases because four to the fifteenth is around a billion. This is the same product-across-positions arithmetic as library diversity, applied to a tag rather than to a design. One position per power of ten would suit a decimal code rather than a four-letter one, and the remaining answers take a length from synthesis practice instead of from the diversity that has to be labeled."
     },
     {
       "slug": "why_separate_barcode_from_gene",
@@ -3205,7 +3205,7 @@
         "E": "Ask again and accept the answer if the two responses agree"
       },
       "answer": "C",
-      "explanation": "This question has a determinate answer that a simulator computes from the actual sequences and the stated operations, so there is no reason to accept a prediction when you can have the result. Accepting it because it matches your expectation checks the model against the very assumption you were trying to test, and asking twice measures consistency rather than correctness."
+      "explanation": "The product of a construction file is determinate: a simulator computes it from the actual sequences and the stated operations, so there is no reason to accept a prediction when you can have the result. Accepting it because it matches your expectation checks the model against the very assumption you were trying to test, and asking twice measures consistency rather than correctness."
     },
     {
       "slug": "why_sequence_prediction_fails",
@@ -4016,7 +4016,7 @@
       "slug": "lowercase_convention",
       "difficulty": "medium",
       "topic": "Reading the case convention in a construction file",
-      "question": "In these construction files, what does a lowercase run inside an oligo sequence indicate?\n",
+      "question": "In a construction file, what does a lowercase run inside an oligo sequence indicate?\n",
       "choices": {
         "A": "Sequence added by the oligo rather than copied from the template",
         "B": "Sequence that is degenerate at one or more positions",
@@ -4034,7 +4034,7 @@
       "question": "Why does an oligo carry a few extra bases 5' of the restriction site in its tail?\n",
       "choices": {
         "A": "To raise the melting temperature of the whole oligo",
-        "B": "Because enzymes cut poorly at the very end of a fragment",
+        "B": "To hold the recognition site away from the end of the fragment",
         "C": "To keep the product in frame with the downstream gene",
         "D": "To provide a second site in case the first fails to cut",
         "E": "To mark where the degenerate region begins in the design"

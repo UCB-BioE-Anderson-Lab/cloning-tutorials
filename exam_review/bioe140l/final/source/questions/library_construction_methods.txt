@@ -48,7 +48,7 @@ slug: reading_lowercase_tails_in_a_construction_oligo
 difficulty: medium
 topic: Reading a construction oligo and its tails
 question: |
-  A file digests a product with NheI (GCTAGC) and SalI (GTCGAC). The forward oligo reads CAACTgctagcAAAGHDWCCTNRAAGGcatgaccgaaaccgtttctcg. What is the lowercase gctagc?
+  A construction file digests a PCR product with NheI (GCTAGC) and SalI (GTCGAC). The forward oligo reads CAACTgctagcAAAGHDWCCTNRAAGGcatgaccgaaaccgtttctcg. What is the lowercase gctagc?
 choices:
   A: The NheI site, added as a tail for cutting
   B: The ribosome binding site for the downstream gene
@@ -57,7 +57,7 @@ choices:
   E: The degenerate region that makes the library
 answer: A
 explanation: |
-  By convention in these files the lowercase runs mark sequence added by the oligo rather than copied from the template, and GCTAGC is the NheI recognition sequence. The CAACT in front of it is the short flank the enzyme needs in order to cut near the end of a fragment. The degenerate region is the GHDW and NR stretch further along, the annealing region is the 3' end that matches the template, and nothing here is a spacer without function.
+  By convention in a construction file the lowercase runs mark sequence added by the oligo rather than copied from the template, and GCTAGC is the NheI recognition sequence. The CAACT in front of it is the short flank the enzyme needs in order to cut near the end of a fragment. The degenerate region is the GHDW and NR stretch further along, the annealing region is the 3' end that matches the template, and nothing here is a spacer without function.
 ---
 slug: soeing_places_diversity_at_a_junction
 difficulty: medium

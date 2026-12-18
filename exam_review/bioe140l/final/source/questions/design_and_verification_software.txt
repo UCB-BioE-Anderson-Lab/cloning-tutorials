@@ -12,7 +12,7 @@ choices:
   E: Ask again and accept the answer if the two responses agree
 answer: C
 explanation: |
-  This question has a determinate answer that a simulator computes from the actual sequences and the stated operations, so there is no reason to accept a prediction when you can have the result. Accepting it because it matches your expectation checks the model against the very assumption you were trying to test, and asking twice measures consistency rather than correctness.
+  The product of a construction file is determinate: a simulator computes it from the actual sequences and the stated operations, so there is no reason to accept a prediction when you can have the result. Accepting it because it matches your expectation checks the model against the very assumption you were trying to test, and asking twice measures consistency rather than correctness.
 ---
 slug: why_sequence_prediction_fails
 difficulty: easy

@@ -35,14 +35,14 @@ topic: Recognizing a library small enough to screen
 question: |
   Some libraries, such as ribosome binding site libraries, are not too big to screen. What makes that true?
 choices:
-  A: Ribosome binding sites carry no real sequence diversity
-  B: Such libraries cannot be selected, leaving screening only
-  C: Expression can never be coupled to the survival of a cell
-  D: Screening is practical only for libraries built by EIPCR
+  A: Fluorescence is a fast readout, so many clones can be assayed
+  B: Such libraries lose most of their diversity during the ligation
+  C: Expression is difficult to couple to the survival of a cell
+  D: Libraries built by EIPCR yield few transformants
   E: A short degenerate region keeps the diversity in the hundreds
 answer: E
 explanation: |
-  An RBS library with a handful of degenerate positions has a diversity in the hundreds or low thousands, so a plate of picked colonies samples enough of it to be informative. That decision is made from the theoretical diversity during design, which is why you calculate it before you build. Expression is readily coupled to a selectable marker, so selection remains available, and the construction method has no bearing on the scale.
+  An RBS library with a handful of degenerate positions has a diversity in the hundreds or low thousands, so a plate of picked colonies samples enough of it to be informative. That decision is made from the theoretical diversity during design, which is why you calculate it before you build. A fast readout raises how many clones you can get through, but what makes a screen adequate here is that there are few enough members to cover. Expression is readily coupled to a selectable marker, so selection remains available, and the construction method has no bearing on the scale.
 ---
 slug: diversity_calculation_precedes_the_choice
 difficulty: medium
