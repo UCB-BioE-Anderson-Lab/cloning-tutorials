@@ -13,7 +13,7 @@ choices:
   D: A robotic deck position where samples are placed for processing
 answer: B
 explanation: |
-  A Sample represents a stored aliquot with metadata such as the written label, side label, concentration or DNA type, construct identity, culture, and clone. A describes a Box, C describes an Experiment object, and D describes robotic deck layout rather than biological sample identity.
+  A Sample represents a stored aliquot with metadata such as the written label, side label, concentration or DNA type, construct identity, culture, and clone. A freezer box describes a Box, a complete experiment record describes an Experiment object, and a deck position describes robotic layout rather than biological sample identity.
 ---
 slug: clone_field_purpose
 difficulty: medium
@@ -27,7 +27,7 @@ choices:
   D: To identify the colony from which a sample was picked
 answer: D
 explanation: |
-  The clone field distinguishes independently isolated samples. Two colonies can be intended to contain the same construct but still differ because of mutation, assembly error, or other biological variation. A describes a location coordinate, B is not the purpose of the clone field, and C describes concentration or sample type metadata rather than clone identity.
+  The clone field distinguishes independently isolated samples. Two colonies can be intended to contain the same construct but still differ because of mutation, assembly error, or other biological variation. The row coordinate describes a location, the resistance marker is not the purpose of the clone field, and the oligo or miniprep label describes sample type metadata rather than clone identity.
 ---
 slug: concentration_enum_use
 difficulty: easy
@@ -43,7 +43,7 @@ choices:
   D: It converts every sample to a standard concentration before storage
 answer: A
 explanation: |
-  The enum serves two related purposes. First, it prevents misspellings and enforces consistent vocabulary, making validation straightforward. Second, each label encodes more than just molarity: it implies the procedure that produced the sample and what role it is expected to play. A miniprep yields a predictable amount based on plasmid copy number; a PCR product falls within a predictable range; oligos are used at standard working concentrations defined by protocol. Because these quantities are predictable in practice, and because instruments like Nanodrop are unreliable on small samples, there is little added value in recording an exact molarity. In an inverted-wetlab context, sample identities and locations are specified before the experiment runs, so one can anticipate that a tube will exist without yet being able to measure it. Using a label like zymo or uM100 is also more ergonomic when selecting samples: it conveys both the rough amount and the procedural context simultaneously. B is wrong because enums do not measure anything. C is wrong because physical labels still matter. D is wrong because the enum classifies the sample type; it does not physically normalize it.
+  The enum serves two related purposes. First, it prevents misspellings and enforces consistent vocabulary, making validation straightforward. Second, each label encodes more than just molarity: it implies the procedure that produced the sample and what role it is expected to play. A miniprep yields a predictable amount based on plasmid copy number; a PCR product falls within a predictable range; oligos are used at standard working concentrations defined by protocol. Because these quantities are predictable in practice, and because instruments like Nanodrop are unreliable on small samples, there is little added value in recording an exact molarity. In an inverted-wetlab context, sample identities and locations are specified before the experiment runs, so one can anticipate that a tube will exist without yet being able to measure it. Using a label like zymo or uM100 is also more ergonomic when selecting samples: it conveys both the rough amount and the procedural context simultaneously. Recording actual molarity is wrong, because enums do not measure anything. Removing the need for tube labels is wrong, because physical labels still matter. Standardizing concentration is wrong, because the enum classifies the sample type and does not physically normalize it.
 ---
 slug: box_location_coordinates
 difficulty: medium
@@ -59,7 +59,7 @@ choices:
   D: To record which restriction enzyme was used to digest the sample
 answer: C
 explanation: |
-  Row and column are physical coordinates inside a box or plate. They are needed to find, retrieve, or place a sample. A confuses location with sequence data, B describes thermocycler programming, and D describes a construction operation rather than storage position.
+  Row and column are physical coordinates inside a box or plate. They are needed to find, retrieve, or place a sample. Encoding the DNA sequence confuses location with sequence data, naming annealing temperature describes thermocycler programming, and recording the enzyme describes a construction operation rather than a storage position.
 ---
 slug: array_vs_hashmap_inventory
 difficulty: medium
@@ -73,7 +73,7 @@ choices:
   D: A 2D array makes lookup by construct name faster than a dictionary
 answer: B
 explanation: |
-  A box or plate is physically arranged as rows and columns, so a 2D array matches how humans and robots interact with it. It also supports operations such as iterating over a row or column. A is not guaranteed by the data structure alone, C is false, and D is backwards: dictionaries are generally the faster structure for direct lookup by key.
+  A box or plate is physically arranged as rows and columns, so a 2D array matches how humans and robots interact with it. It also supports operations such as iterating over a row or column. Unique names are not guaranteed by the data structure alone, the claim that a hashmap cannot hold metadata is false, and faster name lookup in an array is backwards: dictionaries are generally the faster structure for direct lookup by key.
 ---
 slug: inventory_lookup_maps
 difficulty: medium
@@ -89,7 +89,7 @@ choices:
   D: They allow the system to quickly look up where a construct is stored
 answer: D
 explanation: |
-  Lookup maps provide efficient access to common queries, such as finding all locations for a construct or retrieving concentration, clone, or culture information for a location. A is wrong because boxes and locations are still the underlying physical model. B is primer design, not inventory lookup. C confuses inventory with analysis.
+  Lookup maps provide efficient access to common queries, such as finding all locations for a construct or retrieving concentration, clone, or culture information for a location. Doing away with box and location records is wrong, because they are still the underlying physical model. Choosing primers is primer design, not inventory lookup. Producing an LCMS peak-call table confuses inventory with analysis.
 ---
 slug: inventory_overwrite_detection
 difficulty: hard
@@ -105,7 +105,7 @@ choices:
   D: ca4239 was renamed to match the incoming PCR product during the update
 answer: C
 explanation: |
-  Inventory write functions that do not check for occupied positions can silently overwrite existing records. The script placed a new sample at the position ca4239 occupied, replacing it in the data model without raising an error. A is wrong because inventory systems do not auto-purge records based on sample quality. C is wrong because exceeding box capacity would typically raise an error rather than silently evict records. D is wrong because sample renaming is not an automatic side effect of placing a new sample.
+  Inventory write functions that do not check for occupied positions can silently overwrite existing records. The script placed a new sample at the position ca4239 occupied, replacing it in the data model without raising an error. Auto-purging a degraded oligo is wrong, because inventory systems do not purge records based on sample quality. Eviction at capacity is wrong, because exceeding box capacity would typically raise an error rather than silently drop records. Automatic renaming is wrong, because renaming is not a side effect of placing a new sample.
 ---
 slug: tabular_vs_grid_inventory
 difficulty: medium
@@ -121,4 +121,4 @@ choices:
   D: The two views must always contain completely different sets of samples
 answer: A
 explanation: |
-  A tabular view is convenient for filtering and sorting by construct, concentration, culture, clone, box, or well. A grid view is convenient because it mirrors the physical layout of a box or plate. B and C assign the views to the wrong kinds of data. D is wrong because the two views can represent the same inventory in different forms.
+  A tabular view is convenient for filtering and sorting by construct, concentration, culture, clone, box, or well. A grid view is convenient because it mirrors the physical layout of a box or plate. The sequence-and-thermocycler split and the LCMS-and-plasmid-map split both assign the views to the wrong kinds of data. Requiring different sample sets is wrong, because the two views can represent the same inventory in different forms.

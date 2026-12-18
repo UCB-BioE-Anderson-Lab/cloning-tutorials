@@ -7,8 +7,8 @@ question: |
 choices:
   A: It may encode chemistry without enzyme-substrate specificity constraints.
   B: It stores only LCMS retention times and not molecular structures.
-  C: It requires every substrate to be a native metabolite of E. coli.
-  D: It prevents any product from being represented as a graph.
+  C: It requires substrates to be native metabolites of E. coli.
+  D: It prevents a product from being represented as a graph.
 answer: A
 explanation: |
   A reaction operator can describe a possible chemical transformation, but enzymes do not act on every molecule that matches the abstract chemistry. Active-site geometry, binding, cofactors, and expression can restrict what actually happens. The other choices misstate what reaction operators represent.
@@ -17,7 +17,7 @@ slug: enzyme_specificity_not_binary
 difficulty: medium
 topic: Enzyme specificity as graded rather than binary
 question: |
-  The Synthesis II lecture describes TyrB as having broad specificity. What is the best interpretation of that statement?
+  TyrB is described as having broad specificity. What is the best interpretation of that statement?
 choices:
   A: TyrB accepts every possible substrate with the same rate.
   B: TyrB can act on multiple substrates with different efficiencies.
@@ -25,7 +25,7 @@ choices:
   D: TyrB catalyzes only one reaction in all contexts.
 answer: B
 explanation: |
-  Broad specificity means the enzyme may accept several related substrates, but not equally well. The lecture emphasizes that specificity is not simply binary; different substrates may have different kcat/Km-like behavior or may be below detection. A, C, and D are too absolute.
+  Broad specificity means the enzyme may accept several related substrates, but not equally well. Specificity is not simply binary: different substrates may have different kcat/Km-like behavior or may be below detection. The same rate for every substrate, activity only on synthetic substrates, and a single reaction in all contexts are each too absolute.
 ---
 slug: observed_false_meaning
 difficulty: medium
@@ -53,7 +53,7 @@ choices:
   D: Non-native reactions are excluded from all biochemical models.
 answer: A
 explanation: |
-  The lecture emphasizes that databases usually lack complete observations for non-native substrates, synthetic substrates, and complex enzyme systems. This makes it hard to know whether an enzyme will accept a new molecule. The other options are too broad or false.
+  Databases usually lack complete observations for non-native substrates, synthetic substrates, and complex enzyme systems. This makes it hard to know whether an enzyme will accept a new molecule. The other options are too broad or false.
 ---
 slug: side_products_from_specificity
 difficulty: medium
@@ -75,9 +75,9 @@ topic: Structural basis for specificity limits
 question: |
   A reaction operator matches two substrates equally well at the graph-pattern level, but the enzyme accepts only one of them. What explanation best fits the enzyme-specificity limitation?
 choices:
-  A: The non-accepted substrate cannot contain atoms or bonds.
-  B: The accepted substrate must have been produced by PCR.
-  C: The reaction operator must have measured the wrong retention time.
+  A: The non-accepted substrate lacks the atoms or bonds for any reaction.
+  B: The accepted substrate was produced by PCR.
+  C: The reaction operator measured the wrong retention time.
   D: The non-accepted substrate may not fit the enzyme active site properly.
 answer: D
 explanation: |
@@ -103,9 +103,9 @@ topic: Why model enzyme function
 question: |
   Which use best motivates modeling enzyme function rather than relying only on reaction operators?
 choices:
-  A: To guarantee that every LCMS peak has a single correct database identity.
-  B: To replace all wetlab testing with a deterministic final answer.
-  C: To convert every molecule into an executable robot protocol.
+  A: To give an LCMS peak a single correct database identity.
+  B: To replace wetlab testing with a deterministic final answer.
+  C: To convert a molecule into an executable robot protocol.
   D: To predict reachable compounds, side products, and plausible enzyme-substrate matches.
 answer: D
 explanation: |

@@ -31,7 +31,7 @@ slug: inchi_deterministic_identifier
 difficulty: medium
 topic: Deterministic chemical identifiers
 question: |
-  In the Atoms and Bits lecture, InChI was compared to a hash code of a chemical structure. What was the point of that comparison?
+  InChI is often compared to a hash code of a chemical structure. What was the point of that comparison?
 choices:
   A: InChI is mainly used for robotic pipetting instructions.
   B: InChI is easier than SMILES for humans to sketch by hand.
@@ -39,7 +39,7 @@ choices:
   D: InChI stores LCMS retention time for each molecule.
 answer: C
 explanation: |
-  The lecture contrasts SMILES as human-readable and writable with InChI as more deterministic, like a structural identifier. InChI is not a robot protocol, not generally easier to handwrite, and does not store chromatographic retention times.
+  SMILES is human-readable and writable, while InChI is more deterministic, much like a structural identifier. InChI is not a robot protocol, not generally easier to handwrite, and does not store chromatographic retention times.
 ---
 slug: implicit_hydrogens_in_smiles
 difficulty: medium
@@ -108,9 +108,9 @@ question: |
   A synthesis algorithm stores one molecule in its enol form and another database stores the equivalent keto form. What problem can this create if structures are not standardized?
 choices:
   A: The algorithm may fail to recognize equivalent chemicals as matching.
-  B: The algorithm must convert every reaction into a PCR protocol.
-  C: The molecule will lose all stereochemical information permanently.
-  D: The molecule cannot be represented by any graph or string.
+  B: The algorithm converts the reaction into a PCR protocol.
+  C: The molecule loses its stereochemical information permanently.
+  D: The molecule becomes impossible to represent as a graph or string.
 answer: A
 explanation: |
   Tautomers can be different representations of related or equivalent chemical forms. If a synthesis algorithm does not standardize these representations, it may treat the same chemical entity as different entries and miss matches between reactions, metabolites, or products. The other options introduce unrelated or overly absolute claims.

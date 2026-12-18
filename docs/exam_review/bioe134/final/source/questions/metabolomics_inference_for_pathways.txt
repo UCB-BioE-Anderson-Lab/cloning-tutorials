@@ -17,7 +17,7 @@ slug: chemicals_of_interest_definition
 difficulty: medium
 topic: Chemicals of interest for pathway testing
 question: |
-  In the Analysis lecture, why define a set of Chemicals of Interest before analyzing LCMS or GCMS data?
+  Why define a set of Chemicals of Interest before analyzing LCMS or GCMS data?
 choices:
   A: To avoid collecting retention-time information from the instrument.
   B: To target analysis toward metabolites explainable by the pathway model.
@@ -31,7 +31,7 @@ slug: feeding_experiment_positive_control
 difficulty: medium
 topic: Feeding experiments as observability controls
 question: |
-  Why would the Analysis lecture grow wildtype cells in the presence of a Chemical of Interest?
+  Why would you grow wildtype cells in the presence of a Chemical of Interest?
 choices:
   A: To prove that the wildtype strain already contains every heterologous pathway gene.
   B: To force the wildtype strain to permanently synthesize the pathway chemical.
@@ -61,12 +61,12 @@ slug: on_pathway_metabolites
 difficulty: medium
 topic: On-pathway metabolite labels
 question: |
-  What makes a metabolite "on-pathway" in the pathway-analysis framework from the lecture?
+  What makes a metabolite "on-pathway" in the pathway-analysis framework?
 choices:
-  A: It is any compound that appears in a commercial standard database.
-  B: It has the same retention time as every molecule in the sample.
+  A: It is a compound that appears in a commercial standard database.
+  B: It has the same retention time as the starting material.
   C: It contains carbon from the starting material along the modeled route.
-  D: It is always native to the host before engineering begins.
+  D: It is native to the host before engineering begins.
 answer: C
 explanation: |
   On-pathway metabolites are related to the modeled conversion from starting material to product and contain carbon from that route. They may be native, overexpressed, or novel. Being purchasable or native is not sufficient, and retention time alone does not define pathway membership.
@@ -75,7 +75,7 @@ slug: side_product_definition
 difficulty: medium
 topic: Side-products in synthetic pathways
 question: |
-  Which example best matches the lecture definition of a side-product?
+  Which example best matches the definition of a side-product?
 choices:
   A: A native enzyme modifies a novel pathway intermediate.
   B: A plasmid fails sequencing after a miniprep.
@@ -89,7 +89,7 @@ slug: by_product_definition
 difficulty: medium
 topic: By-products from introduced enzymes
 question: |
-  Which scenario best matches the lecture definition of a by-product?
+  Which scenario best matches the definition of a by-product?
 choices:
   A: A native enzyme in the host degrades a fed chemical before LCMS injection.
   B: An introduced enzyme converts an unintended substrate into a novel unintended product.

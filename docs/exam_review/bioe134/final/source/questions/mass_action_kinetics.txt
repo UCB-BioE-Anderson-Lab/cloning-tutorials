@@ -129,10 +129,10 @@ topic: When deterministic models are appropriate
 question: |
   When is a deterministic mass action model most appropriate compared with a discrete stochastic simulation?
 choices:
-  A: When the system contains exactly one molecule of every chemical species.
+  A: When the system contains single molecules of each chemical species.
   B: When reaction timing must be sampled as individual random events.
   C: When the model is only storing a list of reachable metabolites.
-  D: When molecule counts are large enough that continuous concentrations are a good approximation.
+  D: When molecule counts are large enough for continuous concentrations to approximate well.
 answer: D
 explanation: |
   Deterministic models are often appropriate when molecule counts are high enough that smooth concentration changes are a useful approximation. Low-copy-number systems and event-level random timing are better motivations for stochastic simulation. Reachability enumeration is a different modeling problem.

@@ -25,7 +25,7 @@ choices:
   D: Two SMILES with the same atoms always represent the same constitutional isomer.
 answer: C
 explanation: |
-  SMILES traverses the molecular graph starting from any atom in any order, producing different but equivalent strings for the same molecule. This is why canonicalization exists — to produce one consistent string per structure. D is wrong because different constitutional isomers can have identical atom counts (ethanol and dimethyl ether are both C2H6O but have different connectivity).
+  SMILES traverses the molecular graph starting from any atom in any order, producing different but equivalent strings for the same molecule. This is why canonicalization exists — to produce one consistent string per structure. Equal atom counts implying the same isomer is wrong, because different constitutional isomers can have identical atom counts (ethanol and dimethyl ether are both C2H6O but have different connectivity).
 ---
 slug: implicit_hydrogens_query_mismatch
 difficulty: medium
@@ -34,9 +34,9 @@ question: |
   In a molecular graph with implicit hydrogens, hydrogen count is inferred from valence rather than stored as nodes. Why does this matter when writing a substructure query?
 choices:
   A: Implicit hydrogens are counted twice during molecular weight calculations.
-  B: A query specifying an explicit hydrogen neighbor will not match a graph where that hydrogen is implicit.
-  C: Substructure queries skip all carbon atoms that carry any implicit hydrogens.
-  D: Implicit hydrogens prevent a molecule from being serialized back to SMILES.
+  B: A query naming an explicit hydrogen will not match a graph where it is implicit.
+  C: Substructure queries skip carbon atoms carrying implicit hydrogens.
+  D: Implicit hydrogens block serialization back to SMILES.
 answer: B
 explanation: |
   Substructure matching works on graph nodes. A query atom that requires a hydrogen neighbor will only match if that hydrogen exists as an explicit node in the target graph. When hydrogens are implicit — present in the valence count but absent as nodes — the query sees no hydrogen node and the match fails. Making hydrogens explicit before searching is one way to resolve this.

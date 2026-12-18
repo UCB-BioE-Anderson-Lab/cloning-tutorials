@@ -154,7 +154,7 @@
         "D": "Raises an error"
       },
       "answer": "B",
-      "explanation": "The code returns <pre>False</pre>.\n\nTrace the checks for <pre>\"ATGCCCGGG\"</pre>: - starts with ATG -> True - ends with TAA, TAG, or TGA -> False - length divisible by 3 -> True (but this check is never reached, because the stop-codon check already failed)\n\nSince the stop-codon condition is False, the function falls through to return False.\n\nThis example shows how nested \"happy-path\" logic can be easy to misread. A reader may incorrectly focus on the start-codon and frame checks and miss that the stop-codon condition is also required. The behavior here is correct for this input, but the control flow is harder to read than necessary.\n\nThe deeper problem is the nested structure plus missing guard checks (for example None input). A clearer version rejects invalid cases early and returns True only after all conditions pass.\n\nExample guard-clause rewrite:\n\n<python> class IsValidORF: def run(self, dna_sequence): if dna_sequence is None: return False if dna_sequence == \"\": return False if not dna_sequence.startswith(\"ATG\"): return False if not (dna_sequence.endswith(\"TAA\") or dna_sequence.endswith(\"TAG\") or dna_sequence.endswith(\"TGA\")): return False if len(dna_sequence) % 3 != 0: return False return True </python>\n\nWhy the other choices are wrong: - A is wrong because this code requires a recognized stop codon, not just a start codon and frame length. - C is wrong because the function always returns either True or False. - D is wrong because this specific input is a normal string, so no exception is raised."
+      "explanation": "The code returns <pre>False</pre>.\n\nTrace the checks for <pre>\"ATGCCCGGG\"</pre>: - starts with ATG -> True - ends with TAA, TAG, or TGA -> False - length divisible by 3 -> True (but this check is never reached, because the stop-codon check already failed)\n\nSince the stop-codon condition is False, the function falls through to return False.\n\nThis example shows how nested \"happy-path\" logic can be easy to misread. A reader may incorrectly focus on the start-codon and frame checks and miss that the stop-codon condition is also required. The behavior here is correct for this input, but the control flow is harder to read than necessary.\n\nThe deeper problem is the nested structure plus missing guard checks (for example None input). A clearer version rejects invalid cases early and returns True only after all conditions pass.\n\nExample guard-clause rewrite:\n\n<python> class IsValidORF: def run(self, dna_sequence): if dna_sequence is None: return False if dna_sequence == \"\": return False if not dna_sequence.startswith(\"ATG\"): return False if not (dna_sequence.endswith(\"TAA\") or dna_sequence.endswith(\"TAG\") or dna_sequence.endswith(\"TGA\")): return False if len(dna_sequence) % 3 != 0: return False return True </python>\n\nWhy the other choices are wrong: - True is wrong because this code requires a recognized stop codon, not just a start codon and frame length. - None is wrong because the function always returns either True or False. - Raising an error is wrong because this specific input is a normal string, so no exception is raised."
     },
     {
       "slug": "tracing-a-loop-over-sequence",
@@ -168,7 +168,7 @@
         "D": "'MKG' (translated amino-acid string)"
       },
       "answer": "D",
-      "explanation": "The loop advances through the CDS in steps of 3. When <python>i = 0</python>, the codon is <pre>ATG</pre> and <pre>M</pre> is appended. When <python>i = 3</python>, the codon is <pre>AAA</pre> and <pre>K</pre> is appended. When <python>i = 6</python>, the codon is <pre>GGT</pre> and <pre>G</pre> is appended. The final protein string is <pre>MKG</pre>. Option B would occur only if a codon were missing from the lookup table. Option C confuses the DNA sequence with the translated protein. Option A would be correct only if the loop ran once."
+      "explanation": "The loop advances through the CDS in steps of 3. When <python>i = 0</python>, the codon is <pre>ATG</pre> and <pre>M</pre> is appended. When <python>i = 3</python>, the codon is <pre>AAA</pre> and <pre>K</pre> is appended. When <python>i = 6</python>, the codon is <pre>GGT</pre> and <pre>G</pre> is appended. The final protein string is <pre>MKG</pre>. A KeyError would occur only if a codon were missing from the lookup table. Returning the original DNA confuses the input with the translated protein. A lone M would be correct only if the loop ran once."
     },
     {
       "slug": "if-elif-else-classification",
@@ -210,7 +210,7 @@
         "D": "[498, None, 889, None] (keeps all values)"
       },
       "answer": "C",
-      "explanation": "When <python>abundance is None</python>, <python>continue</python> skips the rest of the current loop body and moves to the next tuple. It does not end the loop. The two non-missing abundances (498 and 889) are appended, so <python>valid</python> becomes <python>[498, 889]</python>. Option B is a common confusion between <python>continue</python> and <python>break</python>."
+      "explanation": "When <python>abundance is None</python>, <python>continue</python> skips the rest of the current loop body and moves to the next tuple. It does not end the loop. The two non-missing abundances (498 and 889) are appended, so <python>valid</python> becomes <python>[498, 889]</python>. An empty list is what you get by confusing <python>continue</python> with <python>break</python>."
     },
     {
       "slug": "iterating-over-dict-items",
@@ -310,7 +310,7 @@
         "D": "AttributeError because result is None when the function prints the protein instead of returning it"
       },
       "answer": "D",
-      "explanation": "The function uses <python>print()</python> instead of <python>return</python>, so it displays the protein but returns <python>None</python> by default. Calling <python>.startswith()</python> on <python>None</python> raises an AttributeError. Option A would be correct if the function returned the protein string. Option D states a true scoping fact (<python>protein</python> is local), but that is not the immediate error in the code shown."
+      "explanation": "The function uses <python>print()</python> instead of <python>return</python>, so it displays the protein but returns <python>None</python> by default. Calling <python>.startswith()</python> on <python>None</python> raises an AttributeError. Returning True would be correct if the function returned the protein string. The NameError answer states a true scoping fact (<python>protein</python> is local), but that is not the immediate error in the code shown."
     },
     {
       "slug": "local-scope-isolation",
@@ -366,7 +366,7 @@
         "D": "<python>\ndef has_site():\n    return True\n</python>\n"
       },
       "answer": "C",
-      "explanation": "Option A parameterizes both things that vary: the sequence being checked and the restriction site of interest. It also handles the reverse complement, which is part of the repeated logic. Option B hardcodes specific sites, so it is not reusable. Option C relies on <python>cds</python> from outer scope instead of taking the sequence as an argument, making the function less reusable and harder to test. Option D does not implement the required logic."
+      "explanation": "The two-parameter version parameterizes both things that vary: the sequence being checked and the restriction site of interest. It also handles the reverse complement, which is part of the repeated logic. The version taking only <python>seq</python> hardcodes specific sites, so it is not reusable. The version taking only <python>site</python> relies on <python>cds</python> from outer scope instead of taking the sequence as an argument, making the function less reusable and harder to test. The no-argument version does not implement the required logic."
     },
     {
       "slug": "initiate-run-lifecycle",
@@ -452,7 +452,7 @@
         "D": "Concatenate all fragments on every iteration by joining the full list each time.\n\n<python>\nresult = ''\nfor i in range(len(fragments)):\n    result = ''.join(fragments[:i+1])\n</python>\n"
       },
       "answer": "C",
-      "explanation": "Option C is usually the most algorithmically efficient pattern because it avoids repeatedly creating larger and larger intermediate strings during the build process. In Python, strings are immutable, so concatenation creates a new string object rather than modifying the old one in place.\n\nThe main punchline is that when you need to combine many string fragments, collecting pieces and joining once is usually the right performance pattern (the Python analogue of using a string builder in other languages).\n\n- A and B both perform repeated string concatenation inside a loop. Even though the syntax differs, they have the same underlying concern: each step may copy the accumulated content again, which can lead to much worse scaling as the final string grows. - C stores references to fragments, then performs one join to construct the final output string in one pass over the total content. - D is typically the worst here because it rebuilds a growing prefix from scratch on every iteration, repeating large amounts of work many times.\n\nThis question targets the performance pitfall of repeated string concatenation when assembling a large output from many small pieces."
+      "explanation": "Appending to a list and joining once is usually the most algorithmically efficient pattern because it avoids repeatedly creating larger and larger intermediate strings during the build process. In Python, strings are immutable, so concatenation creates a new string object rather than modifying the old one in place.\n\nThe main punchline is that when you need to combine many string fragments, collecting pieces and joining once is usually the right performance pattern (the Python analogue of using a string builder in other languages).\n\n- The two concatenation loops both build the result by repeated concatenation inside the loop. Even though the syntax differs, they have the same underlying concern: each step may copy the accumulated content again, which can lead to much worse scaling as the final string grows. - Collecting into a list stores references to the fragments, then performs one join to construct the final output string in one pass over the total content. - Re-joining the whole list each time is typically the worst here, because it rebuilds a growing prefix from scratch on every iteration, repeating large amounts of work many times.\n\nThe pitfall is repeated string concatenation when assembling a large output from many small pieces."
     },
     {
       "slug": "identify-inefficient-list-membership-in-genotype-check",
@@ -466,7 +466,7 @@
         "D": "Scan the strain-allele list once and test membership in the flagged-allele set.\n\n<python>\nfor allele in strain_alleles:\n    if allele in flagged_alleles:\n        print(\"flagged allele present:\", allele)\n</python>\n"
       },
       "answer": "B",
-      "explanation": "Option B is the most algorithmically inefficient because it repeatedly checks whether an element is in a Python list (<python>allele in strain_alleles</python>) inside a loop. If <python>len(strain_alleles) = n</python> and <python>len(flagged_alleles) = m</python>, each list membership test can take O(n) time in the worst case, so repeating it m times gives O(mn) total runtime.\n\nThe main punchline is that repeated membership tests should generally not be done against a list when a set is available or can be built once.\n\n- A builds a set once, then uses typically O(1) average-case set membership. - C has the same asymptotic idea as A, just written in a different style. - D scans the list once and tests membership in <python>flagged_alleles</python>, which is already a set, so it avoids repeated list membership checks."
+      "explanation": "Testing each flagged allele straight against the list is the most algorithmically inefficient, because it repeatedly checks whether an element is in a Python list (<python>allele in strain_alleles</python>) inside a loop. If <python>len(strain_alleles) = n</python> and <python>len(flagged_alleles) = m</python>, each list membership test can take O(n) time in the worst case, so repeating it m times gives O(mn) total runtime.\n\nThe main punchline is that repeated membership tests should generally not be done against a list when a set is available or can be built once.\n\n- Converting the strain alleles to a set builds it once, then uses typically O(1) average-case membership. - The comprehension version has the same asymptotic idea, written in a different style. - Scanning the strain-allele list once tests membership in <python>flagged_alleles</python>, which is already a set, so it avoids repeated list membership checks."
     },
     {
       "slug": "single-loop-runtime-scaling",
@@ -778,7 +778,7 @@
         "D": "All three tests are invalid"
       },
       "answer": "C",
-      "explanation": "The correct answer is <python>Test C</python>.\n\nTest C compares the function output to an experimentally confirmed protospacer sequence for a real biological example. That gives the strongest evidence that the function is producing the correct answer, not just an output with the right type or length.\n\nWhy the others are weaker:\n\n- <python>Test A</python> only checks that the output is a string. Many incorrect implementations could still return a string. - <python>Test B</python> is more specific than a type check, but many incorrect implementations could still return the wrong 20-nt sequence. - <python>D</python> is incorrect because these are all valid tests; they simply differ in how much evidence they provide.\n\nThis reflects the evidence hierarchy used in this course: validated example > specific property check > general type check."
+      "explanation": "The correct answer is <python>Test C</python>.\n\nTest C compares the function output to an experimentally confirmed protospacer sequence for a real biological example. That gives the strongest evidence that the function is producing the correct answer, not just an output with the right type or length.\n\nWhy the others are weaker:\n\n- <python>Test A</python> only checks that the output is a string. Many incorrect implementations could still return a string. - <python>Test B</python> is more specific than a type check, but many incorrect implementations could still return the wrong 20-nt sequence. - Calling all three invalid is incorrect, because these are all valid tests; they simply differ in how much evidence they provide.\n\nThe evidence hierarchy runs: validated example > specific property check > general type check."
     },
     {
       "slug": "truism-property-check",
@@ -820,7 +820,7 @@
         "D": "A sequence of only A bases, to test the no-match path for PAM detection"
       },
       "answer": "B",
-      "explanation": "The code compares to uppercase <pre>GG</pre>. If the input sequence is lowercase, real PAM sites may be missed silently. Testing lowercase input directly probes a common hidden assumption in sequence-processing code. Option D is also a useful edge case (no matches), but it targets a different behavior and is less specific to case sensitivity."
+      "explanation": "The code compares to uppercase <pre>GG</pre>. If the input sequence is lowercase, real PAM sites may be missed silently. Testing lowercase input directly probes a common hidden assumption in sequence-processing code. The all-A sequence is also a useful edge case (no matches), but it targets a different behavior and is less specific to case sensitivity."
     },
     {
       "slug": "inverse-function-testing",
@@ -934,7 +934,7 @@
         "D": "'' and True — string defaults apply, but circularity is inferred true"
       },
       "answer": "C",
-      "explanation": "In a dataclass, fields with default values are optional during construction. sequence has no default and is required; ext5 and is_circular use their declared defaults of '' and False. Option B confuses omitted fields with None. Option C would apply only if those fields had no defaults. Option D invents biological logic that the class does not encode."
+      "explanation": "In a dataclass, fields with default values are optional during construction. sequence has no default and is required; ext5 and is_circular use their declared defaults of '' and False. Expecting None for both confuses an omitted field with one that defaults to None. A TypeError would apply only if those fields had no defaults. Inferring circularity as True invents biological logic that the class does not encode."
     },
     {
       "slug": "frozen-dataclass-immutability",
@@ -1071,12 +1071,12 @@
       "question": "A codon optimization function is documented as:\n\n<python>\ndef optimize_codons(cds: str, organism: str) -> str:\n    '''Accepts a DNA coding sequence and a host organism name.\n    Returns a codon-optimized DNA sequence of the same length.\n    Raises ValueError if cds length is not a multiple of 3.'''\n    ...\n</python>\n\nA colleague calls the function and writes these checks:\n\n<python>\nresult = optimize_codons('ATGAAAGGG', 'ecoli')\nassert len(result) == len('ATGAAAGGG')\nassert result.startswith('ATG')\n</python>\n\nWhy is the length assertion justified but the startswith assertion risky?\n",
       "choices": {
         "A": "The contract guarantees same-length output but does not promise the first codon stays unchanged",
-        "B": "The contract guarantees both checks because any codon optimizer must preserve an initial ATG codon",
-        "C": "The contract guarantees neither check because a return type of str permits any possible string",
-        "D": "The contract guarantees startswith('ATG') because biological convention always requires a start codon"
+        "B": "The contract guarantees both checks because a codon optimizer preserves an initial ATG codon",
+        "C": "The contract guarantees neither check because a return type of str permits arbitrary output",
+        "D": "The contract guarantees startswith('ATG') because biological convention requires a start codon"
       },
       "answer": "A",
-      "explanation": "The docstring explicitly guarantees that the returned sequence has the same length as the input, so the length assertion is contract-safe. The contract says nothing about preserving any specific codon, including the start codon. A real implementation would usually preserve <pre>ATG</pre>, but callers should not rely on behavior the API does not explicitly promise. Option B assumes a biological fact that is outside the stated contract. Option C ignores the explicit same-length guarantee. Option D confuses biological convention with an API guarantee."
+      "explanation": "The docstring explicitly guarantees that the returned sequence has the same length as the input, so the length assertion is contract-safe. The contract says nothing about preserving any specific codon, including the start codon. A real implementation would usually preserve <pre>ATG</pre>, but callers should not rely on behavior the API does not explicitly promise. Guaranteeing both checks assumes a biological fact that is outside the stated contract. Guaranteeing neither check ignores the explicit same-length guarantee. Promising a leading <pre>ATG</pre> confuses biological convention with an API guarantee."
     },
     {
       "slug": "separate-computation-from-io",
@@ -1090,7 +1090,7 @@
         "D": "Neither version, because the Wallace-rule formula is too approximate for practical automation"
       },
       "answer": "B",
-      "explanation": "Version A mixes computation with I/O: it reads from the keyboard and prints to the console. That makes it hard to use inside a pipeline that already has the sequences in memory and needs the numeric result back. Version B cleanly separates computation from I/O by taking an input value and returning an output value. This makes it reusable in loops, tests, web apps, notebooks, and other functions. Option A fails because <python>input()</python> blocks for interactive entry. Option C confuses a side effect (<python>print</python>) with a returned value. Option D critiques the model, but the question is about API design and reusability."
+      "explanation": "Version A mixes computation with I/O: it reads from the keyboard and prints to the console. That makes it hard to use inside a pipeline that already has the sequences in memory and needs the numeric result back. Version B cleanly separates computation from I/O by taking an input value and returning an output value. This makes it reusable in loops, tests, web apps, notebooks, and other functions. Choosing version A fails because <python>input()</python> blocks for interactive entry. Calling the two interchangeable confuses a side effect (<python>print</python>) with a returned value. Rejecting both critiques the Wallace rule itself, which is beside the point: what is at stake is API design and reusability."
     },
     {
       "slug": "pure-function-guarantees",
@@ -1104,7 +1104,7 @@
         "D": "All three functions succeed because Python automatically retries network calls until they work"
       },
       "answer": "B",
-      "explanation": "Pure functions depend only on their inputs and have no side effects, so they are unaffected by external failures like a database outage. With identical inputs, <python>codon_optimize</python> and <python>add_flanking_sequences</python> should return the same outputs as before. <python>log_to_database</python> performs network I/O and fails when the database is unavailable. This is why pipelines are typically designed with a pure computational core and I/O at the edges. Option A incorrectly treats pure functions as externally dependent. Option C invents a hidden dependency not stated in the code. Option D invents automatic retry behavior."
+      "explanation": "Pure functions depend only on their inputs and have no side effects, so they are unaffected by external failures like a database outage. With identical inputs, <python>codon_optimize</python> and <python>add_flanking_sequences</python> should return the same outputs as before. <python>log_to_database</python> performs network I/O and fails when the database is unavailable. This is why pipelines are typically designed with a pure computational core and I/O at the edges. Having all three fail treats pure functions as externally dependent. Differing outputs would need a hidden dependency the code does not have. Having all three succeed invents automatic retry behavior."
     },
     {
       "slug": "mcp-host-client-server-roles",
@@ -1118,7 +1118,7 @@
         "D": "The client decides because it automatically executes any tool request generated by the LLM"
       },
       "answer": "C",
-      "explanation": "In MCP, the LLM proposes actions, but the host is responsible for applying approval policies before any tool call is executed. The host mediates between the user, the model, and the client connection. Option A confuses exposing a tool with deciding whether to execute a particular invocation. Option B treats a proposal as execution. Option D skips the host approval layer that is central to controlled tool use."
+      "explanation": "In MCP, the LLM proposes actions, but the host is responsible for applying approval policies before any tool call is executed. The host mediates between the user, the model, and the client connection. Putting the decision at the server confuses exposing a tool with deciding whether to execute a particular invocation. Putting it at the model treats a proposal as execution. Putting it at the client skips the host approval layer that is central to controlled tool use."
     },
     {
       "slug": "mcp-resources-vs-tools",
@@ -1132,7 +1132,7 @@
         "D": "Resources are internal-only server objects, so external clients cannot request them through MCP"
       },
       "answer": "A",
-      "explanation": "MCP separates Resources (read-only retrieval) from Tools (invoked actions that may have side effects). Read access to a parts catalog should not require the same approval flow as actions like placing an order. Treating read-only data as a Tool creates unnecessary approval friction and blurs an important safety boundary. Option B invents a format rule. Option C invents a performance rule. Option D is false because Resources are intended for client access."
+      "explanation": "MCP separates Resources (read-only retrieval) from Tools (invoked actions that may have side effects). Read access to a parts catalog should not require the same approval flow as actions like placing an order. Treating read-only data as a Tool creates unnecessary approval friction and blurs an important safety boundary. The JSON-versus-text answer invents a format rule. The speed answer invents a performance rule. Calling Resources internal-only is false, since they are meant for client access."
     },
     {
       "slug": "tool-invocation-approval",
@@ -1146,7 +1146,7 @@
         "D": "The server classifies tool safety and executes whichever calls it considers low risk first"
       },
       "answer": "B",
-      "explanation": "In MCP, tool calls are proposed first and executed only after host approval (by the user or by an explicit policy). That approval step matters because the tools here have real side effects: network access, filesystem writes, and a purchase/order action. Option A skips the control boundary. Option C may be possible under a custom policy, but it is not the default controlled-invocation model. Option D incorrectly places the approval decision at the server rather than the host."
+      "explanation": "In MCP, tool calls are proposed first and executed only after host approval (by the user or by an explicit policy). That approval step matters because the tools here have real side effects: network access, filesystem writes, and a purchase/order action. Executing all three at once skips the control boundary. Approving only the ordering tool may be possible under a custom policy, but it is not the default controlled-invocation model. Having the server classify tool safety places the approval decision at the server rather than the host."
     },
     {
       "slug": "error-modes-raise-vs-return-none",
@@ -1160,7 +1160,7 @@
         "D": "Approach 2 is better because translate automatically skips None and continues processing"
       },
       "answer": "B",
-      "explanation": "Approach 1 fails immediately at the point where the invalid input is detected and raises a ValueError that explains the actual problem. Approach 2 silently returns <python>None</python>; if the caller forgets to check, the eventual error appears later inside <python>translate()</python>, often as a less useful TypeError or AttributeError. Option A is about flexibility for careful callers, but the question asks about diagnosability when the caller does not check. Option C ignores the difference in error quality. Option D invents behavior."
+      "explanation": "Approach 1 fails immediately at the point where the invalid input is detected and raises a ValueError that explains the actual problem. Approach 2 silently returns <python>None</python>; if the caller forgets to check, the eventual error appears later inside <python>translate()</python>, often as a less useful TypeError or AttributeError. Preferring None for the control it gives a careful caller is an argument about flexibility, while what is at stake here is diagnosability when the caller does not check. Calling the two equivalent ignores the difference in error quality. Having <python>translate</python> skip None invents behavior."
     },
     {
       "slug": "function-scope-documentation",
@@ -1174,7 +1174,7 @@
         "D": "The function silently failed because promoter sequence breaks the reading-frame parser logic"
       },
       "answer": "B",
-      "explanation": "The docstring explicitly limits the function's scope to the coding region and states that promoters and flanking sequences are not modified. The researcher passed a full plasmid, so the function was used outside its documented contract. This is a usage error, not evidence of a bug in the stated behavior. Option A ignores the documented scope. Option C is factually wrong. Option D invents a failure mode not supported by the contract."
+      "explanation": "The docstring explicitly limits the function's scope to the coding region and states that promoters and flanking sequences are not modified. The researcher passed a full plasmid, so the function was used outside its documented contract. This is a usage error, not evidence of a bug in the stated behavior. Calling the function buggy ignores the documented scope. Calling the task impossible is factually wrong. The silent-failure answer invents a failure mode not supported by the contract."
     },
     {
       "slug": "reference-by-identifier-serialization",
@@ -1188,7 +1188,7 @@
         "D": "Both plans fail because Python dict values cannot be converted into JSON representations"
       },
       "answer": "B",
-      "explanation": "<python>json.dumps()</python> can serialize standard JSON-compatible Python types such as dicts, lists, strings, numbers, booleans, and None. Custom objects (like a Polynucleotide instance) are not JSON-serializable by default and raise TypeError unless a custom encoder is provided. Storing identifiers as strings avoids that problem and cleanly separates serialization from later object resolution. Option C confuses serialization with lookup. Option D is false because dicts of JSON-compatible values serialize normally."
+      "explanation": "<python>json.dumps()</python> can serialize standard JSON-compatible Python types such as dicts, lists, strings, numbers, booleans, and None. Custom objects (like a Polynucleotide instance) are not JSON-serializable by default and raise TypeError unless a custom encoder is provided. Storing identifiers as strings avoids that problem and cleanly separates serialization from later object resolution. Having approach 2 fail confuses serialization with lookup. Having both plans fail is false, since dicts of JSON-compatible values serialize normally."
     },
     {
       "slug": "json-schema-contract-enforcement",
@@ -1202,7 +1202,7 @@
         "D": "<pre>{\"sequence\": \"ATGCCC\", \"organism\": \"ecoli\", \"temperature\": 37}</pre>"
       },
       "answer": "A",
-      "explanation": "Option A includes both required fields, uses a sequence that matches the DNA pattern, and provides an allowed organism value. <python>circular</python> is optional, so omitting it is valid. Option B fails the enum constraint. Option C fails the required-field constraint. Option D fails because <python>additionalProperties: false</python> disallows undeclared keys such as <python>temperature</python>. The schema acts as a machine-readable boundary contract by enforcing structure and allowed values before computation begins."
+      "explanation": "The document naming <python>ecoli</python> includes both required fields, uses a sequence that matches the DNA pattern, and provides an allowed organism value. <python>circular</python> is optional, so omitting it is valid. The zebrafish document fails the enum constraint. The document with no organism fails the required-field constraint. The document carrying a temperature fails because <python>additionalProperties: false</python> disallows undeclared keys such as <python>temperature</python>. The schema acts as a machine-readable boundary contract by enforcing structure and allowed values before computation begins."
     }
   ],
   "dna_rna_protein_and_core_processes": [
@@ -1218,7 +1218,7 @@
         "D": "promoter.rbs.orfB.orfA.terminator"
       },
       "answer": "A",
-      "explanation": "To produce Protein A, the construct needs transcription (promoter) and an RBS positioned upstream of ORF A so ribosomes can initiate translation at A.\n\n- A has promoter and rbs before A, so A can be transcribed and translated. - B and C lack an rbs before A and thus it won't be translated - D places the rbs before B, so translation is directed to B, not A."
+      "explanation": "To produce Protein A, the construct needs transcription (promoter) and an RBS positioned upstream of ORF A so ribosomes can initiate translation at A.\n\n- <python>promoter.rbs.orfA.orfB.terminator</python> has the rbs before ORF A, so A can be transcribed and translated. - The two layouts with no rbs at all lack one before ORF A, so it will not be translated - The layout with ORF B first places the rbs before B, so translation is directed to B, not A."
     },
     {
       "slug": "transcription-directionality",
@@ -1232,7 +1232,7 @@
         "D": "The mRNA matches the template strand except that uracil replaces thymine"
       },
       "answer": "C",
-      "explanation": "RNA polymerase synthesizes an RNA strand that is complementary to the DNA template. Base pairing is A-U, T-A, C-G, and G-C. Therefore, the mRNA is not identical to the template strand. Instead, it matches the coding (non-template) strand sequence, except RNA uses U where DNA uses T. Option D describes the relationship between mRNA and the coding strand, not the template strand."
+      "explanation": "RNA polymerase synthesizes an RNA strand that is complementary to the DNA template. Base pairing is A-U, T-A, C-G, and G-C. Therefore, the mRNA is not identical to the template strand. Instead, it matches the coding (non-template) strand sequence, except RNA uses U where DNA uses T. Matching the template with U in place of T describes the relationship between mRNA and the coding strand, not the template strand."
     },
     {
       "slug": "coding-vs-template-strand",
@@ -1246,7 +1246,7 @@
         "D": "It reads the template strand (3'->5'); mRNA is 5'-AUGAAACCC...-3'"
       },
       "answer": "D",
-      "explanation": "RNA polymerase reads the template strand in the 3'->5' direction and synthesizes RNA 5'->3'. The RNA is complementary to the template and thus has the same sequence as the coding strand except U replaces T, giving 5'-AUGAAACCC...-3'. Option A gives the correct mRNA sequence but names the wrong strand as the one polymerase reads."
+      "explanation": "RNA polymerase reads the template strand in the 3'->5' direction and synthesizes RNA 5'->3'. The RNA is complementary to the template and thus has the same sequence as the coding strand except U replaces T, giving 5'-AUGAAACCC...-3'. Naming the coding strand gives the correct mRNA sequence but the wrong strand as the one polymerase reads."
     },
     {
       "slug": "uracil-in-rna",
@@ -1260,7 +1260,7 @@
         "D": "Cells distinguish U from T to support RNA turnover and DNA repair systems"
       },
       "answer": "D",
-      "explanation": "T and U differ by a methyl group. That chemical difference matters because it helps cells treat RNA and DNA differently. RNA is meant to be transient in many contexts (for example mRNA turnover), while DNA is long-term storage. Cells also treat uracil in DNA as damage (often arising from cytosine deamination) and repair it. Option A is incorrect, and option C is false because RNA commonly forms double-stranded regions such as hairpins."
+      "explanation": "T and U differ by a methyl group. That chemical difference matters because it helps cells treat RNA and DNA differently. RNA is meant to be transient in many contexts (for example mRNA turnover), while DNA is long-term storage. Cells also treat uracil in DNA as damage (often arising from cytosine deamination) and repair it. Stronger U-A pairing is not the reason, and the claim that U cannot base-pair is false, since RNA commonly forms double-stranded regions such as hairpins. Treating T and U as interchangeable ignores the distinction the cell itself acts on."
     },
     {
       "slug": "genetic-code-direction",
@@ -1288,7 +1288,7 @@
         "D": "The ribosome stops at the internal TAA and makes a truncated protein product"
       },
       "answer": "D",
-      "explanation": "During translation, the ribosome reads codons sequentially from the start codon. Any in-frame stop codon is interpreted as a stop signal. An internal stop codon therefore causes premature termination and yields a truncated protein. Option D confuses translation termination with transcription termination, which is controlled by transcription terminator sequences, not stop codons."
+      "explanation": "During translation, the ribosome reads codons sequentially from the start codon. Any in-frame stop codon is interpreted as a stop signal. An internal stop codon therefore causes premature termination and yields a truncated protein. Having transcription stop at the internal TAA confuses translation termination with transcription termination, which is controlled by transcription terminator sequences, not stop codons."
     },
     {
       "slug": "gene-structure-element-order",
@@ -1354,8 +1354,8 @@
       "choices": {
         "A": "Three, because each coding region can initiate translation from its own signals",
         "B": "One, because a single bacterial mRNA molecule can encode only one protein",
-        "C": "Three, but only after cleavage into separate RNAs before translation begins",
-        "D": "It depends entirely on whether all genes share the same reading frame"
+        "C": "Three, but not until the message is cleaved into separate RNAs",
+        "D": "It depends on whether the genes share the same reading frame"
       },
       "answer": "A",
       "explanation": "A bacterial polycistronic mRNA can encode multiple proteins. Each coding region can have its own ribosome-binding site and start codon, allowing ribosomes to initiate translation independently on the same transcript. Bacterial translation does not require the mRNA to be cut into separate RNAs first. This arrangement supports coordinated expression of functionally related genes."
@@ -1389,7 +1389,7 @@
         "D": "The -10 base change weakens sigma-70 binding, reducing RNA polymerase recruitment and initiation"
       },
       "answer": "D",
-      "explanation": "Sigma factor recognizes both the -10 and -35 promoter elements. <pre>TATAAT</pre> is the sigma-70 consensus -10 sequence, so changing it to <pre>CATAAT</pre> weakens promoter recognition and reduces formation of a productive open complex. That lowers transcription initiation rate. This is a transcriptional control point.\n\nOption B confuses promoter DNA with the transcribed mRNA region that contains the RBS. Option C is incorrect because sigma factor contacts both boxes. Option D is incorrect because promoter sequence is upstream of the coding region and is not translated."
+      "explanation": "Sigma factor recognizes both the -10 and -35 promoter elements. <pre>TATAAT</pre> is the sigma-70 consensus -10 sequence, so changing it to <pre>CATAAT</pre> weakens promoter recognition and reduces formation of a productive open complex. That lowers transcription initiation rate. This is a transcriptional control point.\n\nSaying the change alters the mRNA leader confuses promoter DNA with the transcribed region that contains the RBS. Saying sigma-70 reads only the -35 box is incorrect, because the sigma factor contacts both boxes. Saying the mutation changes coding sequence identity is incorrect, because promoter sequence is upstream of the coding region and is not translated."
     },
     {
       "slug": "rbs-sequence-translation-initiation",
@@ -1403,7 +1403,7 @@
         "D": "Construct 2 makes more protein because its RBS recruits extra ribosomes simultaneously"
       },
       "answer": "C",
-      "explanation": "The Shine-Dalgarno sequence promotes translation initiation by base-pairing with the anti-Shine-Dalgarno sequence at the 3' end of 16S rRNA. <pre>AGGAGG</pre> is a strong consensus-like SD sequence and provides stronger complementarity than <pre>ACCACC</pre>, which reduces ribosome recruitment and initiation.\n\nEqual mRNA levels do not imply equal protein output, because translation initiation is an independent control point. Option A and D do not provide a valid mechanism. Option B incorrectly treats transcription and translation as the same process."
+      "explanation": "The Shine-Dalgarno sequence promotes translation initiation by base-pairing with the anti-Shine-Dalgarno sequence at the 3' end of 16S rRNA. <pre>AGGAGG</pre> is a strong consensus-like SD sequence and provides stronger complementarity than <pre>ACCACC</pre>, which reduces ribosome recruitment and initiation.\n\nEqual mRNA levels do not imply equal protein output, because translation initiation is an independent control point. Neither answer favouring construct 2 provides a valid mechanism. Arguing from equal mRNA treats transcription and translation as the same process."
     },
     {
       "slug": "secondary-structure-blocks-translation",
@@ -1417,7 +1417,7 @@
         "D": "The hairpin guarantees RNase E cleavage before any translation can begin"
       },
       "answer": "B",
-      "explanation": "Translation initiation requires the 30S ribosomal subunit to access the Shine-Dalgarno sequence and base-pair with 16S rRNA. If the SD sequence is trapped in a stable hairpin, the ribosome cannot bind efficiently, so translation initiation is strongly reduced even if the SD sequence itself is strong.\n\nThis is why secondary structure near the start region (often approximated as the window around the start codon) is a major determinant of expression. Option A describes a terminator mechanism, which requires the right sequence context and location. Option C confuses sequence with structure. Option D is possible in some cases, but it does not best explain low protein together with high mRNA."
+      "explanation": "Translation initiation requires the 30S ribosomal subunit to access the Shine-Dalgarno sequence and base-pair with 16S rRNA. If the SD sequence is trapped in a stable hairpin, the ribosome cannot bind efficiently, so translation initiation is strongly reduced even if the SD sequence itself is strong.\n\nThis is why secondary structure near the start region (often approximated as the window around the start codon) is a major determinant of expression. Calling the hairpin a terminator describes a mechanism that requires the right sequence context and location. Changing codon identity confuses sequence with structure. Guaranteed RNase E cleavage is possible in some cases, but it does not best explain low protein together with high mRNA."
     },
     {
       "slug": "steady-state-mrna-levels",
@@ -1431,7 +1431,7 @@
         "D": "Gene A has more mRNA because short transcripts are preferentially ribosome-protected"
       },
       "answer": "B",
-      "explanation": "At steady state, mRNA abundance depends on both synthesis and degradation. If transcription rates are equal, the mRNA with the longer half-life accumulates to a higher steady-state level because it is removed more slowly.\n\nSince Gene B's mRNA half-life is 10x longer (20 min vs 2 min), Gene B is expected to have roughly 10x more mRNA at steady state. Option A reverses the relationship. Option C ignores degradation. Option D is not a general rule and does not explain the stated comparison."
+      "explanation": "At steady state, mRNA abundance depends on both synthesis and degradation. If transcription rates are equal, the mRNA with the longer half-life accumulates to a higher steady-state level because it is removed more slowly.\n\nSince Gene B's mRNA half-life is 10x longer (20 min vs 2 min), Gene B is expected to have roughly 10x more mRNA at steady state. Giving gene A more mRNA reverses the relationship. Equal levels ignore degradation. Preferential protection of short transcripts is not a general rule and does not explain the stated comparison."
     },
     {
       "slug": "codon-usage-expression-variation",
@@ -1445,7 +1445,7 @@
         "D": "Rare codons slow elongation and can reduce completed protein production and mRNA stability"
       },
       "answer": "D",
-      "explanation": "Synonymous codons encode the same amino acid sequence, so the protein identity is unchanged. However, codon choice can strongly affect expression by changing translation elongation kinetics. Rare codons are decoded by lower-abundance tRNAs, which can slow ribosomes and reduce the rate of completed protein production. In some contexts, this can also contribute to reduced mRNA stability.\n\nOption A is incorrect because synonymous codons do not change the amino acid sequence. Option C is incorrect because RNA polymerase does not read codons during transcription. Option D is incorrect because the Shine-Dalgarno sequence is in the 5' UTR, not in the coding sequence."
+      "explanation": "Synonymous codons encode the same amino acid sequence, so the protein identity is unchanged. However, codon choice can strongly affect expression by changing translation elongation kinetics. Rare codons are decoded by lower-abundance tRNAs, which can slow ribosomes and reduce the rate of completed protein production. In some contexts, this can also contribute to reduced mRNA stability.\n\nChanged amino acid identity is incorrect, because synonymous codons do not change the amino acid sequence. Blocked transcription is incorrect, because RNA polymerase does not read codons during transcription. An altered Shine-Dalgarno sequence is incorrect, because that sequence is in the 5' UTR, not in the coding sequence."
     },
     {
       "slug": "rbs-swap-what-changes",
@@ -1459,7 +1459,7 @@
         "D": "The enzyme's catalytic rate constant, because ribosomes translate more slowly"
       },
       "answer": "B",
-      "explanation": "Swapping the RBS changes translation initiation rate, which changes how much enzyme is produced. Changing enzyme abundance can change pathway flux and therefore alter metabolite concentrations.\n\nThe RBS is in the 5' UTR, so it does not change the coding sequence and therefore does not change the amino acid sequence (A). It also does not change the intrinsic catalytic activity per molecule (D). Option C is not the expected consequence of an RBS swap in this context."
+      "explanation": "Swapping the RBS changes translation initiation rate, which changes how much enzyme is produced. Changing enzyme abundance can change pathway flux and therefore alter metabolite concentrations.\n\nThe RBS is in the 5' UTR, so it does not change the coding sequence and therefore does not change the amino acid sequence (A). It also does not change the intrinsic catalytic activity per molecule (D). A changed modification pattern is not the expected consequence of an RBS swap in this context."
     },
     {
       "slug": "transcriptional-vs-translational-control",
@@ -1473,7 +1473,7 @@
         "D": "Transcriptional, because SD deletion prevents proper RNA polymerase termination downstream"
       },
       "answer": "A",
-      "explanation": "Abundant mRNA indicates that transcription is occurring, so the promoter is working. The Shine-Dalgarno sequence is needed for efficient ribosome recruitment to the mRNA. If the SD sequence is deleted, translation initiation fails and little or no protein is produced despite abundant transcript.\n\nOption A is contradicted by the mRNA measurement. Option C would require protein to be synthesized first. Option D confuses translation initiation signals with transcription termination."
+      "explanation": "Abundant mRNA indicates that transcription is occurring, so the promoter is working. The Shine-Dalgarno sequence is needed for efficient ribosome recruitment to the mRNA. If the SD sequence is deleted, translation initiation fails and little or no protein is produced despite abundant transcript.\n\nThe transcriptional answer is contradicted by the mRNA measurement. A post-translational explanation would require protein to be synthesized first. Blaming termination confuses translation initiation signals with transcription termination."
     },
     {
       "slug": "same-protein-different-cds-expression",
@@ -1487,7 +1487,7 @@
         "D": "Different codons alter mRNA structure and elongation kinetics without changing protein identity"
       },
       "answer": "D",
-      "explanation": "Synonymous codon changes alter the mRNA sequence without changing the amino acid sequence. That can change local mRNA secondary structure near the start codon (which affects translation initiation) and can also change elongation rate because codons differ in tRNA availability.\n\nThese effects can produce large expression differences even when promoter, RBS, and terminator are unchanged. Option A is incorrect because the proteins are stated to be identical. Option C is incorrect because both constructs use the same promoter. Option D is incorrect because the RBS is in the 5' UTR and is the same in both constructs."
+      "explanation": "Synonymous codon changes alter the mRNA sequence without changing the amino acid sequence. That can change local mRNA secondary structure near the start codon (which affects translation initiation) and can also change elongation rate because codons differ in tRNA availability.\n\nThese effects can produce large expression differences even when promoter, RBS, and terminator are unchanged. Different amino acid sequences cannot be the answer, because the proteins are stated to be identical. A stronger promoter is incorrect, because both constructs use the same one. An internal Shine-Dalgarno motif is incorrect here, because the RBS is in the 5' UTR and is the same in both constructs."
     },
     {
       "slug": "terminator-transcript-boundary",
@@ -1501,7 +1501,7 @@
         "D": "The terminator shifts the reading frame of Gene B during translation initiation"
       },
       "answer": "C",
-      "explanation": "A Rho-independent terminator forms a stable RNA hairpin followed by a U-rich tract, which promotes dissociation of RNA polymerase from the DNA template. When the terminator is placed between Gene A and Gene B, it stops transcription before Gene B is transcribed, so Gene B lacks mRNA and is not expressed.\n\nRemoving the terminator allows transcriptional read-through into Gene B, producing a polycistronic transcript from which Gene B can be translated using its own RBS. Option A confuses transcription with protein degradation. Option B confuses termination with RBS occlusion. Option D has no mechanistic basis."
+      "explanation": "A Rho-independent terminator forms a stable RNA hairpin followed by a U-rich tract, which promotes dissociation of RNA polymerase from the DNA template. When the terminator is placed between Gene A and Gene B, it stops transcription before Gene B is transcribed, so Gene B lacks mRNA and is not expressed.\n\nRemoving the terminator allows transcriptional read-through into Gene B, producing a polycistronic transcript from which Gene B can be translated using its own RBS. Targeting the protein for degradation confuses transcription with protein degradation. Blocking ribosomes confuses termination with RBS occlusion. A shifted reading frame has no mechanistic basis."
     },
     {
       "slug": "rna-stability-expression-level",
@@ -1515,7 +1515,7 @@
         "D": "Add RNase-sensitive mRNA features and a protein degradation tag for rapid turnover"
       },
       "answer": "D",
-      "explanation": "Fast signal decay requires rapid clearance of both the mRNA and the protein after transcription stops. If the mRNA remains stable, translation can continue after the inducer is gone, which slows the response. Adding RNase E-sensitive features can shorten mRNA lifetime, and adding a protein degradation tag increases protein turnover.\n\nOption C can increase expression output but does not improve decay kinetics. Option D increases transcript production, which opposes the design goal. Temporal control of expression depends on both synthesis and degradation processes."
+      "explanation": "Fast signal decay requires rapid clearance of both the mRNA and the protein after transcription stops. If the mRNA remains stable, translation can continue after the inducer is gone, which slows the response. Adding RNase E-sensitive features can shorten mRNA lifetime, and adding a protein degradation tag increases protein turnover.\n\nUsing a highly stable mRNA can increase expression output but does not improve decay kinetics. Removing the terminator increases transcript production, which opposes the design goal. Temporal control of expression depends on both synthesis and degradation processes."
     }
   ],
   "genome_strain_and_chassis_constraints": [
@@ -1531,7 +1531,7 @@
         "D": "Mach1 is a composition, because it specifies which biological parts should exist without describing a living population"
       },
       "answer": "C",
-      "explanation": "A strain is a population-level concept: a genetically uniform group of cells traced to a single colony (or clone). The genotype is the set of genetic differences, usually described relative to a parent strain, that characterizes that strain.\n\nOption A conflates the strain name with the genotype description. Option C confuses genotype with phenotype. Option D confuses a living biological strain with an abstract design specification."
+      "explanation": "A strain is a population-level concept: a genetically uniform group of cells traced to a single colony (or clone). The genotype is the set of genetic differences, usually described relative to a parent strain, that characterizes that strain.\n\nCalling Mach1 the genotype conflates the strain name with the genotype description. Calling it a phenotype confuses genotype with phenotype. Calling it a composition confuses a living strain with an abstract design specification."
     },
     {
       "slug": "composition-specifies-vs-leaves-open",
@@ -1545,7 +1545,7 @@
         "D": "Yes, because once the host organism is chosen, promoter identity and genomic versus plasmid location are automatically fixed"
       },
       "answer": "B",
-      "explanation": "A Composition is an abstract specification. It commits to what should be present (for example, host and protein identities) but intentionally leaves open many implementation decisions such as promoters, RBSs, copy number, codon usage, and whether the build is plasmid-borne or chromosomally integrated.\n\nThis separation is useful because the same Composition can be implemented in multiple ways. Option A confuses an abstract specification with a complete build plan. Option C reverses the abstraction level. Option D incorrectly assumes host choice determines all downstream design choices."
+      "explanation": "A Composition is an abstract specification. It commits to what should be present (for example, host and protein identities) but intentionally leaves open many implementation decisions such as promoters, RBSs, copy number, codon usage, and whether the build is plasmid-borne or chromosomally integrated.\n\nThis separation is useful because the same Composition can be implemented in multiple ways. Requiring every implementation detail confuses an abstract specification with a complete build plan. Limiting a Composition to an exact DNA sequence reverses the abstraction level. Treating the host as decisive assumes it determines every downstream design choice."
     },
     {
       "slug": "genotype-as-delta-from-parent",
@@ -1559,7 +1559,7 @@
         "D": "Delta notation is mainly a storage shortcut so genotype records fit into small database fields and labels more easily"
       },
       "answer": "B",
-      "explanation": "Relative genotype notation is useful because it emphasizes the changes that distinguish the strain from its parent and often explain its engineering properties. A complete genome sequence contains far more information than is usually needed for routine strain identity and engineering context, and the few relevant differences are hard to spot without a comparison.\n\nOption A treats the notation as a storage trick rather than an information and interpretation tool. Option C is false. Option D is fabricated."
+      "explanation": "Relative genotype notation is useful because it emphasizes the changes that distinguish the strain from its parent and often explain its engineering properties. A complete genome sequence contains far more information than is usually needed for routine strain identity and engineering context, and the few relevant differences are hard to spot without a comparison.\n\nCalling delta notation a storage shortcut treats it as a storage trick rather than an information and interpretation tool. The claim that regulation requires it is false. The claim that laboratory genomes are still unknown is fabricated."
     },
     {
       "slug": "antibiotic-selection-compatibility",
@@ -1573,7 +1573,7 @@
         "D": "The host is already kanamycin resistant, so transformed and untransformed cells both survive and selection cannot distinguish them"
       },
       "answer": "D",
-      "explanation": "Antibiotic selection works only if cells lacking the plasmid are sensitive to the antibiotic. If the host strain already carries a functional chromosomal KanR gene, untransformed cells also survive on kanamycin, so the plate no longer selects for plasmid uptake.\n\nThe practical fix is to use a different selectable marker that the host does not already carry. Option A misunderstands the purpose of selection. Option C is not generally true. Option D is factually incorrect."
+      "explanation": "Antibiotic selection works only if cells lacking the plasmid are sensitive to the antibiotic. If the host strain already carries a functional chromosomal KanR gene, untransformed cells also survive on kanamycin, so the plate no longer selects for plasmid uptake.\n\nThe practical fix is to use a different selectable marker that the host does not already carry. Saying chromosomal KanR does not function misunderstands the purpose of selection. Faster growth from extra copies is not generally true. Toxicity from two KanR copies is factually incorrect."
     },
     {
       "slug": "same-composition-different-genotypes",
@@ -1587,7 +1587,7 @@
         "D": "Both produced the same genotype, because starting from the same Composition determines a single correct DNA implementation"
       },
       "answer": "B",
-      "explanation": "A Composition specifies what is required at a high level (here, host and protein identities), not the detailed implementation strategy. Both labs can satisfy the same Composition while making different choices about promoter strength, copy number, codon usage, and genomic location.\n\nThose choices produce different DNA architectures and therefore different genotypes, and they often produce different phenotypes such as expression level, growth rate, and burden. Option A inserts a preference not stated by the Composition. Option B misunderstands what it means to satisfy a spec. Option D confuses abstract specification with concrete genotype."
+      "explanation": "A Composition specifies what is required at a high level (here, host and protein identities), not the detailed implementation strategy. Both labs can satisfy the same Composition while making different choices about promoter strength, copy number, codon usage, and genomic location.\n\nThose choices produce different DNA architectures and therefore different genotypes, and they often produce different phenotypes such as expression level, growth rate, and burden. Favouring the plasmid build inserts a preference the Composition does not state. Saying neither lab satisfies it misunderstands what it means to satisfy a spec. Saying both produced the same genotype confuses abstract specification with concrete genotype."
     },
     {
       "slug": "chassis-constrains-design",
@@ -1601,7 +1601,7 @@
         "D": "The gene will express but the protein will be nonfunctional, because yeast ribosomes translate bacterial genes too quickly"
       },
       "answer": "A",
-      "explanation": "Chassis choice constrains what regulatory parts are valid. Yeast and bacteria use different transcription and translation initiation machinery. Yeast RNA polymerase does not recognize bacterial sigma-70 promoters, and yeast translation initiation does not rely on bacterial Shine-Dalgarno pairing.\n\nA yeast-compatible implementation would require yeast regulatory elements, including an appropriate promoter and translation initiation context. Option A assumes universality that does not exist. Option B underestimates the problem. Option D proposes an incorrect mechanism."
+      "explanation": "Chassis choice constrains what regulatory parts are valid. Yeast and bacteria use different transcription and translation initiation machinery. Yeast RNA polymerase does not recognize bacterial sigma-70 promoters, and yeast translation initiation does not rely on bacterial Shine-Dalgarno pairing.\n\nA yeast-compatible implementation would require yeast regulatory elements, including an appropriate promoter and translation initiation context. Expecting normal expression assumes a universality of promoter and initiation signals that does not exist. Expecting a modest codon-bias effect underestimates the problem. Blaming yeast ribosomes proposes an incorrect mechanism."
     },
     {
       "slug": "what-makes-a-strain-engineerable",
@@ -1615,7 +1615,7 @@
         "D": "They mainly increase growth speed, which is the primary design goal for strains used in routine cloning workflows"
       },
       "answer": "C",
-      "explanation": "Cloning strains are engineered to make foreign DNA easier to introduce, maintain, and recover. In this example, recA defects reduce homologous recombination that can rearrange repeated sequences, endA1 improves plasmid DNA quality by reducing nuclease activity, and hsdR defects reduce restriction of incoming DNA.\n\nThese are deliberate engineering traits for molecular cloning workflows. Option A is not the main purpose. Option C confuses cloning-strain features with nutritional markers. Option D confuses genotype with protocol details."
+      "explanation": "Cloning strains are engineered to make foreign DNA easier to introduce, maintain, and recover. In this example, recA defects reduce homologous recombination that can rearrange repeated sequences, endA1 improves plasmid DNA quality by reducing nuclease activity, and hsdR defects reduce restriction of incoming DNA.\n\nThese are deliberate engineering traits for molecular cloning workflows. Faster growth is not the main purpose. Auxotrophic markers confuse cloning-strain features with nutritional markers. Heat-shock survival confuses genotype with protocol details."
     },
     {
       "slug": "genotype-tokens-and-dna-changes",
@@ -1629,7 +1629,7 @@
         "D": "Delta means deletion, so the designated lac region has been physically removed from the chromosome sequence"
       },
       "answer": "D",
-      "explanation": "In genotype notation, delta denotes a deletion. The named region has been removed from the chromosome, so the strain lacks that DNA segment and cannot produce whatever gene products depend on the deleted sequence.\n\nOption A invents a meaning for delta. Option C describes a translocation, not a deletion. Option D describes a regulatory edit that would be represented with different notation."
+      "explanation": "In genotype notation, delta denotes a deletion. The named region has been removed from the chromosome, so the strain lacks that DNA segment and cannot produce whatever gene products depend on the deleted sequence.\n\nReading delta as duplication invents a meaning for it. Reading it as translocation describes a different rearrangement, not a deletion. Reading it as promoter replacement describes a regulatory edit that would be written with different notation."
     },
     {
       "slug": "context-changes-design-outcomes",
@@ -1643,7 +1643,7 @@
         "D": "The promoter functions only on circular plasmids, so it becomes inactive when the same cassette is chromosomal"
       },
       "answer": "A",
-      "explanation": "The cassette sequence is the same, but the genomic context changed. Copy number is a major contextual variable. A high-copy plasmid provides many templates for transcription, while a single chromosomal insertion provides only one. With far fewer transcription templates, total mRNA and protein output usually drops.\n\nThis is a core example of why identical parts can produce different phenotypes in different contexts. Option A is not the expected explanation. Option C is false. Option D is false."
+      "explanation": "The cassette sequence is the same, but the genomic context changed. Copy number is a major contextual variable. A high-copy plasmid provides many templates for transcription, while a single chromosomal insertion provides only one. With far fewer transcription templates, total mRNA and protein output usually drops.\n\nThis is a core example of why identical parts can produce different phenotypes in different contexts. Damage to the GFP coding region is not the expected explanation. The claim that chromosomal DNA is not efficiently transcribed is false. The claim that the promoter works only on circular plasmids is false."
     },
     {
       "slug": "dna-string-vs-composition-information",
@@ -1657,7 +1657,7 @@
         "D": "Nothing important is missing, because raw DNA always contains more useful information than an abstract Composition object"
       },
       "answer": "C",
-      "explanation": "A raw DNA string contains sequence-level information, but it does not encode the intended design semantics in a directly interpretable way. Without annotation or additional context, you may not know the intended host, the intended protein identity, the correct coding frame and start site, or how the sequence fits into a larger design plan.\n\nA Composition explicitly provides high-level design intent such as host and target protein identity. Option A and C overstate what can be inferred from a bare sequence alone. Option D misses the distinction between low-level sequence detail and high-level design meaning."
+      "explanation": "A raw DNA string contains sequence-level information, but it does not encode the intended design semantics in a directly interpretable way. Without annotation or additional context, you may not know the intended host, the intended protein identity, the correct coding frame and start site, or how the sequence fits into a larger design plan.\n\nA Composition explicitly provides high-level design intent such as host and target protein identity. Saying only the host is missing, or that translating the sequence recovers everything, overstates what can be inferred from a bare sequence. Claiming raw DNA always carries more useful information misses the distinction between low-level sequence detail and high-level design meaning."
     }
   ],
   "targeting_rules_and_design_logic": [
@@ -1673,7 +1673,7 @@
         "D": "<pre>5'-TCTCGAT-3'</pre>"
       },
       "answer": "D",
-      "explanation": "The reverse complement is found in two steps. First, take the complement of each base (A↔T, C↔G), so <pre>ATCGAGA</pre> becomes <pre>TAGCTCT</pre>. Then reverse that string so the opposite strand is written in the standard 5'→3' orientation, giving <pre>TCTCGAT</pre>.\n\nOption D is the complement only (not reversed). Option A is the original sequence with flipped end labels, not the reverse complement. Option C is the unchanged input."
+      "explanation": "The reverse complement is found in two steps. First, take the complement of each base (A↔T, C↔G), so <pre>ATCGAGA</pre> becomes <pre>TAGCTCT</pre>. Then reverse that string so the opposite strand is written in the standard 5'→3' orientation, giving <pre>TCTCGAT</pre>.\n\n<pre>5'-TAGCTCT-3'</pre> is the complement only, not reversed. <pre>3'-ATCGAGA-5'</pre> is the original with flipped end labels, not the reverse complement. <pre>5'-ATCGAGA-3'</pre> is the unchanged input."
     },
     {
       "slug": "pam-constrains-editing-sites",
@@ -1687,7 +1687,7 @@
         "D": "The PAM rule only needs to be checked on the forward strand, because guides determine strand selection later"
       },
       "answer": "C",
-      "explanation": "The PAM is a fixed requirement of the Cas9 protein and must be present in the genomic DNA adjacent to the target. Without an NGG on either strand, Cas9 has no valid binding site in that region.\n\nOption B is not a practical solution to the targeting problem as stated. Option C is wrong because guide length does not override the PAM requirement. Option D is wrong because DNA is double-stranded and a valid PAM can be on either strand."
+      "explanation": "The PAM is a fixed requirement of the Cas9 protein and must be present in the genomic DNA adjacent to the target. Without an NGG on either strand, Cas9 has no valid binding site in that region.\n\nEngineering an NGG motif into the gene is not a practical solution to the targeting problem as stated. Extending the guide is wrong, because guide length does not override the PAM requirement. Checking only the forward strand is wrong, because DNA is double-stranded and a valid PAM can be on either strand."
     },
     {
       "slug": "protospacer-extraction-indexing",
@@ -1701,7 +1701,7 @@
         "D": "target[pam_index - 21 : pam_index]"
       },
       "answer": "B",
-      "explanation": "For Cas9, the PAM is NGG and the N is not part of the protospacer. If <python>pam_index</python> points to the first G of GG, then the N is at <python>pam_index - 1</python>. The 20 bp protospacer ends immediately before that N.\n\nTherefore the protospacer spans indices <python>pam_index - 21</python> through <python>pam_index - 2</python> inclusive, which in Python slicing is <python>target[pam_index - 21 : pam_index - 1]</python>.\n\nOption B includes the PAM-adjacent N. Option C is only 19 bp. Option D is 21 bp and also includes the N."
+      "explanation": "For Cas9, the PAM is NGG and the N is not part of the protospacer. If <python>pam_index</python> points to the first G of GG, then the N is at <python>pam_index - 1</python>. The 20 bp protospacer ends immediately before that N.\n\nTherefore the protospacer spans indices <python>pam_index - 21</python> through <python>pam_index - 2</python> inclusive, which in Python slicing is <python>target[pam_index - 21 : pam_index - 1]</python>.\n\n<python>target[pam_index - 20 : pam_index]</python> includes the PAM-adjacent N. <python>target[pam_index - 20 : pam_index - 1]</python> is only 19 bp. <python>target[pam_index - 21 : pam_index]</python> is 21 bp and also includes the N."
     },
     {
       "slug": "off-by-one-consequence",
@@ -1715,7 +1715,7 @@
         "D": "The designed guide is only 19 bases long, so synthesis fails before the targeting experiment is performed"
       },
       "answer": "A",
-      "explanation": "The incorrect slice still returns 20 bases, but it includes the N of the NGG PAM and omits the first base of the true protospacer. That shifts the guide by one base toward the PAM.\n\nCas9 targeting depends on the correct protospacer sequence adjacent to (not overlapping) the PAM, so this shift will often severely reduce or eliminate editing. Option C is wrong because the slice is syntactically valid. Option D is wrong because the slice length is still 20."
+      "explanation": "The incorrect slice still returns 20 bases, but it includes the N of the NGG PAM and omits the first base of the true protospacer. That shifts the guide by one base toward the PAM.\n\nCas9 targeting depends on the correct protospacer sequence adjacent to (not overlapping) the PAM, so this shift will often severely reduce or eliminate editing. An IndexError is wrong, because the slice is syntactically valid. A 19-base guide is wrong, because the slice length is still 20."
     },
     {
       "slug": "both-strands-must-be-checked",
@@ -1729,7 +1729,7 @@
         "D": "Search the reverse complement for GG so PAMs on the opposite strand are checked with the correct geometry"
       },
       "answer": "D",
-      "explanation": "DNA is double-stranded, so a valid PAM can occur on either strand. If the forward strand search finds no valid GG in the required position range, a PAM may still exist on the opposite strand and will be found by searching the reverse complement.\n\nOption B is not equivalent, because simply searching for <python>'CC'</python> on the forward strand does not preserve the correct spatial relationship between PAM and protospacer. Option C does not fix the strand-coverage error. Option D changes the search window but not the missing-strand logic."
+      "explanation": "DNA is double-stranded, so a valid PAM can occur on either strand. If the forward strand search finds no valid GG in the required position range, a PAM may still exist on the opposite strand and will be found by searching the reverse complement.\n\nSearching for <python>'CC'</python> on the forward strand is not equivalent, because it does not preserve the correct spatial relationship between PAM and protospacer. Switching to a regular expression does not fix the strand-coverage error. Starting the search at index 0 changes the search window but not the missing-strand logic."
     },
     {
       "slug": "guide-rna-from-protospacer",
@@ -1743,7 +1743,7 @@
         "D": "Reverse the protospacer without complementing, then replace T with U before appending the scaffold sequence"
       },
       "answer": "C",
-      "explanation": "In this convention, the protospacer is the DNA sequence corresponding to the guide-targeting region. To generate the gRNA targeting sequence, convert that DNA sequence to RNA by replacing T with U.\n\nOption B incorrectly reverse-complements the protospacer. Option C confuses guide design with protein translation. Option D reverses the sequence without biological justification."
+      "explanation": "In this convention, the protospacer is the DNA sequence corresponding to the guide-targeting region. To generate the gRNA targeting sequence, convert that DNA sequence to RNA by replacing T with U.\n\nReverse-complementing first transforms the protospacer when it should not be transformed. Translating into amino acids confuses guide design with protein translation. Reversing without complementing has no biological justification."
     },
     {
       "slug": "cas12a-vs-cas9-rules",
@@ -1757,7 +1757,7 @@
         "D": "Keep the same PAM search logic and only change protospacer length from 20 bp to a longer Cas12a guide"
       },
       "answer": "B",
-      "explanation": "The key change is not just the PAM motif but the PAM position relative to the protospacer. Cas12a uses a PAM on the 5' side of the target sequence, so the extraction direction changes compared with Cas9.\n\nOption B changes only the motif and leaves the geometry wrong. Option C does not solve the changed PAM-side rule. Option D changes length without fixing extraction logic."
+      "explanation": "The key change is not just the PAM motif but the PAM position relative to the protospacer. Cas12a uses a PAM on the 5' side of the target sequence, so the extraction direction changes compared with Cas9.\n\nSwapping GG for TTTV changes only the motif and leaves the geometry wrong. Reverse-complementing the whole target does not solve the changed PAM-side rule. Changing only the protospacer length does not fix the extraction logic."
     },
     {
       "slug": "no-valid-pam-error-handling",
@@ -1771,7 +1771,7 @@
         "D": "Raise a ValueError with a clear message stating that no valid PAM was found in the provided target sequence"
       },
       "answer": "D",
-      "explanation": "If no PAM is present, the biological precondition for design is not met and the function cannot produce a valid guide. Raising a <python>ValueError</python> with a clear message makes the failure explicit and prevents downstream code from using an invalid design.\n\nOption B can be made to work in some coding styles, but silent return values are easy to misuse. Option C returns an invalid design. Option D mixes error reporting with ambiguous return values."
+      "explanation": "If no PAM is present, the biological precondition for design is not met and the function cannot produce a valid guide. Raising a <python>ValueError</python> with a clear message makes the failure explicit and prevents downstream code from using an invalid design.\n\nReturning None with no message can be made to work in some coding styles, but silent return values are easy to misuse. Building a guide from positions 0 to 19 returns an invalid design. Printing a warning and returning an empty string mixes error reporting with ambiguous return values."
     },
     {
       "slug": "parameterizing-pam-rule",
@@ -1785,7 +1785,7 @@
         "D": "Always scan for both PAM types and return the first match found, regardless of which CRISPR system was requested"
       },
       "answer": "A",
-      "explanation": "Parameterizing the PAM pattern, protospacer length, and PAM-side makes the function extensible to multiple CRISPR systems without rewriting the core logic.\n\nOption B can work for a small number of systems but scales poorly. Option C duplicates logic. Option D ignores the fact that different systems use different guide designs and must be selected intentionally."
+      "explanation": "Parameterizing the PAM pattern, protospacer length, and PAM-side makes the function extensible to multiple CRISPR systems without rewriting the core logic.\n\nHard-coding a branch per system can work for a small number of systems but scales poorly. Writing two unrelated functions duplicates logic. Returning the first PAM of either type ignores the fact that different systems use different guide designs and must be selected intentionally."
     },
     {
       "slug": "strand-orientation-and-protospacer",
@@ -1799,7 +1799,7 @@
         "D": "The protospacer should be selected from whichever strand has higher GC content near the PAM for guide stability"
       },
       "answer": "C",
-      "explanation": "For Cas9, the protospacer is defined relative to the PAM location: it is the 20 bp sequence immediately upstream (5') of the NGG PAM on the same strand in which the PAM is identified. If the PAM is on the forward strand, the protospacer is read from the forward strand. If the PAM is on the reverse strand, the protospacer is read from the reverse strand.\n\nOption B is wrong because strand choice depends on PAM location. Option C is wrong because the two strands are complementary, not identical. Option D is unrelated to the targeting rule."
+      "explanation": "For Cas9, the protospacer is defined relative to the PAM location: it is the 20 bp sequence immediately upstream (5') of the NGG PAM on the same strand in which the PAM is identified. If the PAM is on the forward strand, the protospacer is read from the forward strand. If the PAM is on the reverse strand, the protospacer is read from the reverse strand.\n\nAlways taking the reverse strand is wrong, because strand choice depends on PAM location. Treating the strands as interchangeable is wrong, because they are complementary, not identical. Choosing by GC content is unrelated to the targeting rule."
     }
   ],
   "transcription_and_translation_control_elements": [
@@ -1815,7 +1815,7 @@
         "D": "RBS performance depends on downstream CDS context because local RNA structure near the junction changes accessibility"
       },
       "answer": "D",
-      "explanation": "If the ranking of RBS parts changes when only the CDS changes, then RBS performance is not context-free. A common mechanism is local RNA secondary structure involving the RBS and the beginning of the CDS, which changes access to the Shine-Dalgarno sequence and start region.\n\nOption B proposes an implausible mechanism. Option C does not match the clear, systematic context-dependent pattern. Option D is contradicted by the observed ranking change."
+      "explanation": "If the ranking of RBS parts changes when only the CDS changes, then RBS performance is not context-free. A common mechanism is local RNA secondary structure involving the RBS and the beginning of the CDS, which changes access to the Shine-Dalgarno sequence and start region.\n\nHaving the CDS rewrite the RBS during replication proposes an implausible mechanism. Measurement noise does not match the clear, systematic context-dependent pattern. Fixed intrinsic strengths are contradicted by the observed ranking change."
     },
     {
       "slug": "promoter-elements-and-transcription-rate",
@@ -1829,7 +1829,7 @@
         "D": "The -10 box helps sigma factor bind promoter DNA, so this mutation weakens transcription initiation and lowers mRNA production"
       },
       "answer": "D",
-      "explanation": "The -10 and -35 promoter elements are recognized by sigma factor during transcription initiation. Changing the -10 sequence away from the sigma-70 consensus weakens promoter recognition and reduces transcription initiation, which lowers mRNA production.\n\nOption B confuses promoter DNA with the ribosome binding site in the mRNA. Option C is incorrect because the -10 box is upstream of the coding region and is not translated. Option D is incorrect because the -10 box is a promoter element, not an RNA degradation signal."
+      "explanation": "The -10 and -35 promoter elements are recognized by sigma factor during transcription initiation. Changing the -10 sequence away from the sigma-70 consensus weakens promoter recognition and reduces transcription initiation, which lowers mRNA production.\n\nCalling the -10 box the ribosome binding site confuses promoter DNA with a site in the mRNA. A new stop codon is incorrect, because the -10 box is upstream of the coding region and is not translated. Faster mRNA decay is incorrect, because the -10 box is a promoter element, not an RNA degradation signal."
     },
     {
       "slug": "shine-dalgarno-and-translation-initiation",
@@ -1843,7 +1843,7 @@
         "D": "AGGAGG, because it pairs more strongly with the anti-Shine-Dalgarno region and improves ribosome recruitment"
       },
       "answer": "D",
-      "explanation": "Translation initiation in bacteria is strongly influenced by base-pairing between the mRNA Shine-Dalgarno sequence and the anti-Shine-Dalgarno region of 16S rRNA. <pre>AGGAGG</pre> provides stronger complementarity than <pre>AAGAAG</pre>, so it is expected to recruit ribosomes more effectively.\n\nOption B is incorrect because A-U base pairs are weaker than G-C base pairs. Option C ignores the role of the SD sequence in bacterial translation initiation. Option D overgeneralizes GC content and does not identify the key mechanism being tested here."
+      "explanation": "Translation initiation in bacteria is strongly influenced by base-pairing between the mRNA Shine-Dalgarno sequence and the anti-Shine-Dalgarno region of 16S rRNA. <pre>AGGAGG</pre> provides stronger complementarity than <pre>AAGAAG</pre>, so it is expected to recruit ribosomes more effectively.\n\nFavouring AAGAAG is incorrect, because A-U base pairs are weaker than G-C base pairs. Calling the two equal ignores the role of the SD sequence in bacterial translation initiation. Crediting GC content overgeneralizes and does not identify the mechanism at work."
     },
     {
       "slug": "hairpin-occlusion-of-rbs",
@@ -1857,7 +1857,7 @@
         "D": "The hairpin sequesters the SD sequence in a stem, so the ribosome cannot access the site for efficient initiation"
       },
       "answer": "D",
-      "explanation": "If the Shine-Dalgarno sequence is base-paired within a hairpin stem, it is not accessible for pairing with 16S rRNA. Ribosome binding is therefore impaired, and translation initiation drops sharply. This is RBS occlusion.\n\nOption B is incorrect because the mechanism described is translation-initiation failure, not transcription blockage. Option C is incorrect because hairpins do not by themselves shift the reading frame. Option D is not the best explanation for the evidence given, which directly points to occlusion of the SD site."
+      "explanation": "If the Shine-Dalgarno sequence is base-paired within a hairpin stem, it is not accessible for pairing with 16S rRNA. Ribosome binding is therefore impaired, and translation initiation drops sharply. This is RBS occlusion.\n\nBlocking RNA polymerase is incorrect, because the mechanism described is translation-initiation failure, not transcription blockage. Redirecting the ribosome into another frame is incorrect, because hairpins do not by themselves shift the reading frame. Direct cleavage near the RBS is not the best explanation for the evidence given, which points to occlusion of the SD site."
     },
     {
       "slug": "context-dependent-rbs-performance",
@@ -1871,7 +1871,7 @@
         "D": "The new protein is toxic to cells, so the unchanged RBS sequence stops functioning as a translation control element"
       },
       "answer": "A",
-      "explanation": "RBS behavior is context-dependent. The sequence at the beginning of the CDS can pair with bases in the 5' UTR and create local RNA secondary structure that occludes the Shine-Dalgarno sequence or start region, reducing translation initiation.\n\nOption B is possible in principle but is not the most plausible explanation for a common, reproducible context effect. Option C is false. Option D describes a different biological problem and does not explain why the same RBS performs differently across constructs."
+      "explanation": "RBS behavior is context-dependent. The sequence at the beginning of the CDS can pair with bases in the 5' UTR and create local RNA secondary structure that occludes the Shine-Dalgarno sequence or start region, reducing translation initiation.\n\nA cloning change in the RBS itself is possible in principle but is not the most plausible explanation for a common, reproducible context effect. The claim that BioBrick RBS parts are optimized for GFP is false. Protein toxicity describes a different biological problem and does not explain why the same RBS performs differently across constructs."
     },
     {
       "slug": "sd-spacing-affects-expression",
@@ -1885,7 +1885,7 @@
         "D": "Translation initiation will likely decrease because the extra bases misposition the ribosome relative to the start codon"
       },
       "answer": "D",
-      "explanation": "The spacing between the Shine-Dalgarno sequence and the start codon affects how the ribosome is positioned for start-codon recognition. Adding 2 extra bases can misalign the start codon relative to the ribosome and reduce translation initiation efficiency.\n\nOption B ignores the importance of SD-to-start spacing. Option C confuses translation-initiation spacing with promoter architecture. Option D is wrong because these extra bases are in the 5' UTR, not necessarily in the coding sequence."
+      "explanation": "The spacing between the Shine-Dalgarno sequence and the start codon affects how the ribosome is positioned for start-codon recognition. Adding 2 extra bases can misalign the start codon relative to the ribosome and reduce translation initiation efficiency.\n\nExpecting initiation to stay similar ignores the importance of SD-to-start spacing. Predicting failed transcription confuses translation-initiation spacing with promoter architecture. Gaining two amino acids is wrong, because these extra bases are in the 5' UTR, not in the coding sequence."
     },
     {
       "slug": "secondary-structure-near-start-codon",
@@ -1899,7 +1899,7 @@
         "D": "The local region from -4 to +37 near the start codon, where initiation accessibility strongly influences expression"
       },
       "answer": "D",
-      "explanation": "Expression differences among synonymous variants are often best predicted by local RNA structure near the translation start region, especially around the RBS and start codon. In this case, the region from approximately -4 to +37 was the strongest predictor.\n\nOption B is less predictive than the local start-region structure in this type of dataset. Option C focuses on a region that is not the dominant determinant of initiation efficiency. Option D cannot explain the variation because the promoter is the same across the constructs."
+      "explanation": "Expression differences among synonymous variants are often best predicted by local RNA structure near the translation start region, especially around the RBS and start codon. In this case, the region from approximately -4 to +37 was the strongest predictor.\n\nGlobal folding across the whole transcript is less predictive than the local start-region structure in this type of dataset. The region near the stop codon is not the dominant determinant of initiation efficiency. The promoter region cannot explain the variation, because it is the same across the constructs."
     },
     {
       "slug": "operon-structure-and-transcription",
@@ -1913,7 +1913,7 @@
         "D": "All three genes lose transcription because one promoter controls synthesis of the shared polycistronic operon mRNA"
       },
       "answer": "D",
-      "explanation": "A single promoter drives transcription of the operon mRNA. If that promoter is repressed, the polycistronic transcript is not produced, so none of the genes has mRNA available for translation.\n\nThe separate RBS elements allow independent translation initiation from a shared transcript, but they do not bypass promoter-level transcriptional control. Option B misunderstands operon transcription. Option C misstates terminator function. Option D confuses transcriptional and translational control."
+      "explanation": "A single promoter drives transcription of the operon mRNA. If that promoter is repressed, the polycistronic transcript is not produced, so none of the genes has mRNA available for translation.\n\nThe separate RBS elements allow independent translation initiation from a shared transcript, but they do not bypass promoter-level transcriptional control. Losing only gene A misunderstands operon transcription. Affecting gene C first misstates terminator function. Having each gene change independently confuses transcriptional and translational control."
     },
     {
       "slug": "promoter-vs-rbs-vs-codon-effects",
@@ -1927,7 +1927,7 @@
         "D": "Replace the RBS with a weaker Shine-Dalgarno sequence to reduce translation initiation without changing the CDS"
       },
       "answer": "D",
-      "explanation": "Replacing the RBS with a weaker Shine-Dalgarno sequence directly reduces translation initiation efficiency and can lower protein output without changing the encoded protein sequence.\n\nOption B usually preserves termination and does not provide controlled tuning of expression. Option C disrupts plasmid maintenance rather than tuning expression. Option D changes the protein sequence and violates the design constraint."
+      "explanation": "Replacing the RBS with a weaker Shine-Dalgarno sequence directly reduces translation initiation efficiency and can lower protein output without changing the encoded protein sequence.\n\nSwitching <pre>TAA</pre> to <pre>TGA</pre> usually preserves termination and does not provide controlled tuning of expression. Removing the origin of replication disrupts plasmid maintenance rather than tuning expression. Adding a His-tag changes the protein sequence and violates the design constraint."
     },
     {
       "slug": "rbs-does-not-change-protein",
@@ -1941,7 +1941,7 @@
         "D": "They produce the same protein sequence but can show different expression levels because the RBS alters initiation efficiency"
       },
       "answer": "D",
-      "explanation": "The RBS is located in the 5' UTR and is not translated into protein. Changing the RBS changes translation initiation efficiency (and therefore expression level), but the protein sequence remains determined by the CDS.\n\nOption B is incorrect because the RBS is not part of the coding region. Option C is only partly correct because the mRNA sequence changes but the protein sequence does not. Option D ignores the role of the RBS in controlling expression."
+      "explanation": "The RBS is located in the 5' UTR and is not translated into protein. Changing the RBS changes translation initiation efficiency (and therefore expression level), but the protein sequence remains determined by the CDS.\n\nDifferent protein sequences are incorrect, because the RBS is not part of the coding region. Saying both mRNA and protein differ is only partly correct: the mRNA sequence changes but the protein sequence does not. Saying the expression level is also the same ignores the role of the RBS in controlling expression."
     }
   ],
   "construction_methods_and_constraints": [
@@ -1957,7 +1957,7 @@
         "D": "Polymerase requires both primer ends to match, but it usually tolerates short 5' mismatches during PCR"
       },
       "answer": "B",
-      "explanation": "DNA polymerase requires a base-paired primer 3' hydroxyl to begin extension. The primer's 3' annealing region provides that base-paired starting point. The 5' extension can remain unmatched in the first cycle and is still copied into the product as polymerase extends from the 3' end.\n\nIn later cycles, that extension sequence is present in the PCR product and can serve as part of the template. Option A is incorrect because the extension is not removed. Option C is incorrect because the extension is not required to anneal elsewhere. Option D is incorrect because the 5' extension is not just a tolerated mismatch; it is intentionally non-annealing sequence."
+      "explanation": "DNA polymerase requires a base-paired primer 3' hydroxyl to begin extension. The primer's 3' annealing region provides that base-paired starting point. The 5' extension can remain unmatched in the first cycle and is still copied into the product as polymerase extends from the 3' end.\n\nIn later cycles, that extension sequence is present in the PCR product and can serve as part of the template. Proofreading removal is incorrect, because the extension is not removed. Annealing elsewhere is incorrect, because the extension is not required to pair with the template at all. Calling it a tolerated mismatch is incorrect: the 5' extension is intentionally non-annealing sequence."
     },
     {
       "slug": "gibson-assembly-homology",
@@ -1971,7 +1971,7 @@
         "D": "The homologous sequence encodes an assembly factor that catalyzes fragment joining after the reaction starts"
       },
       "answer": "C",
-      "explanation": "In Gibson assembly, exonuclease first exposes complementary single-stranded ends, the homologous regions anneal, polymerase fills remaining gaps, and ligase seals nicks. The shared terminal homology is what allows adjacent fragments to find and pair with the correct partner.\n\nOption A confuses Gibson assembly with restriction-enzyme cloning. Option B confuses Gibson assembly with PCR. Option D is nonsensical."
+      "explanation": "In Gibson assembly, exonuclease first exposes complementary single-stranded ends, the homologous regions anneal, polymerase fills remaining gaps, and ligase seals nicks. The shared terminal homology is what allows adjacent fragments to find and pair with the correct partner.\n\nCutting the matched ends confuses Gibson assembly with restriction-enzyme cloning. Priming from the shared sequence confuses Gibson assembly with PCR. An encoded assembly factor is nonsensical."
     },
     {
       "slug": "forbidden-restriction-sites",
@@ -1985,7 +1985,7 @@
         "D": "Restriction motifs cannot occur in coding DNA because they inherently block ribosomes during translation"
       },
       "answer": "B",
-      "explanation": "Golden Gate assembly depends on controlled BsaI cutting at intended junctions. If the insert also contains an internal BsaI site, the enzyme cuts there too, creating extra fragments that disrupt the planned assembly.\n\nThe usual fix is to remove the internal site by synonymous (silent) codon changes if the site is in a coding region. Option A is incorrect as stated. Option C is false. Option D is false because restriction sites can occur in coding sequences without inherently disrupting translation."
+      "explanation": "Golden Gate assembly depends on controlled BsaI cutting at intended junctions. If the insert also contains an internal BsaI site, the enzyme cuts there too, creating extra fragments that disrupt the planned assembly.\n\nThe usual fix is to remove the internal site by synonymous (silent) codon changes if the site is in a coding region. Slow synthesis chemistry is incorrect as stated. The claim that <pre>GGTCTC</pre> encodes a toxic peptide is false. The claim that such motifs cannot occur in coding DNA is false, since restriction sites occur in coding sequences without inherently disrupting translation."
     },
     {
       "slug": "construction-file-representation",
@@ -2013,7 +2013,7 @@
         "D": "A double-stranded product containing only XXXXXXXX, since primer-derived sequences are excluded from amplicons"
       },
       "answer": "A",
-      "explanation": "The primer 3' annealing regions bind the template and are extended by DNA polymerase. During the first cycles, the 5' extensions become incorporated into the newly synthesized strands. In later cycles, those extension-containing products act as templates, so the full primer sequences become fixed at the ends of the PCR amplicon.\n\nTherefore the dominant product includes primer-derived extension sequences at both ends. Options B, C, and D all ignore how primer sequences become incorporated and then re-amplified."
+      "explanation": "The primer 3' annealing regions bind the template and are extended by DNA polymerase. During the first cycles, the 5' extensions become incorporated into the newly synthesized strands. In later cycles, those extension-containing products act as templates, so the full primer sequences become fixed at the ends of the PCR amplicon.\n\nTherefore the dominant product includes primer-derived extension sequences at both ends. The template-only product, the single-stranded one, and the one holding only the insert all ignore how primer sequences become incorporated and then re-amplified."
     },
     {
       "slug": "fragment-size-limits-strategy",
@@ -2027,7 +2027,7 @@
         "D": "Skip synthesis and isolate the full plasmid from a natural organism using standard restriction cloning"
       },
       "answer": "B",
-      "explanation": "Large constructs are typically built by dividing the design into buildable fragments and then assembling them with methods such as Gibson assembly that use defined overlaps. This is the standard engineering response to synthesis length limits.\n\nOption A assumes the limit can simply be bypassed. Option C is not a standard one-step strategy for a 15 kb plasmid. Option D assumes the sequence exists in nature and ignores the stated design-build workflow."
+      "explanation": "Large constructs are typically built by dividing the design into buildable fragments and then assembling them with methods such as Gibson assembly that use defined overlaps. This is the standard engineering response to synthesis length limits.\n\nA rush order assumes the limit can simply be bypassed. Building the whole plasmid in one PCA reaction is not a standard one-step strategy at 15 kb. Isolating it from an organism assumes the sequence exists in nature and ignores the stated design-build workflow."
     },
     {
       "slug": "restriction-digest-and-ligation",
@@ -2041,7 +2041,7 @@
         "D": "A circular DNA molecule formed by intramolecular ligation of compatible EcoRI sticky ends on one fragment"
       },
       "answer": "D",
-      "explanation": "EcoRI generates compatible sticky ends (5' overhangs) at both cut sites. After digestion, those ends can anneal and be sealed by ligase. For a single fragment under typical dilute ligation conditions, intramolecular ligation (circular product) is usually favored over intermolecular concatenation.\n\nOption A is incorrect because EcoRI creates compatible ends. Option B is incorrect because ligation after digestion is a standard workflow. Option C can occur, especially at higher DNA concentration, but is not typically the major product under dilute conditions."
+      "explanation": "EcoRI generates compatible sticky ends (5' overhangs) at both cut sites. After digestion, those ends can anneal and be sealed by ligase. For a single fragment under typical dilute ligation conditions, intramolecular ligation (circular product) is usually favored over intermolecular concatenation.\n\nFragments that cannot rejoin is incorrect, because EcoRI creates compatible ends. Recovering the original linear product is incorrect, because ligation after digestion is a standard workflow. A long concatemer can occur, especially at higher DNA concentration, but is not typically the major product under dilute conditions."
     },
     {
       "slug": "pca-vs-standard-pcr",
@@ -2055,7 +2055,7 @@
         "D": "A gene-length DNA assembled from overlapping oligos that prime and template one another during the reaction"
       },
       "answer": "D",
-      "explanation": "In PCA, overlapping oligos anneal to one another and are extended by polymerase, creating progressively longer fragments across cycles. The reaction builds a longer DNA product from the oligo pool, and outer primers are often used afterward to amplify the assembled full-length product.\n\nOption A misunderstands the assembly mechanism. Option B overstates the randomness of the process. Option C is wrong because the oligos themselves act as templates during assembly."
+      "explanation": "In PCA, overlapping oligos anneal to one another and are extended by polymerase, creating progressively longer fragments across cycles. The reaction builds a longer DNA product from the oligo pool, and outer primers are often used afterward to amplify the assembled full-length product.\n\nA product made mostly of the longest oligo misunderstands the assembly mechanism. A random mixture with no dominant product overstates the randomness of the process. Single-stranded products only is wrong, because the oligos themselves act as templates during assembly."
     },
     {
       "slug": "oligo-design-constraints",
@@ -2069,7 +2069,7 @@
         "D": "About 10-15 bp, very high GC content, and A/T bases at both ends to improve binding"
       },
       "answer": "B",
-      "explanation": "Primer annealing regions are typically chosen to balance specificity, melting/annealing behavior, and robust extension from the 3' end. Common design heuristics include roughly 18 to 25 bases, moderate GC content, avoiding long homopolymers, and a reasonably stable 3' end (often a G/C-rich end).\n\nOption A confuses primer design with coding-sequence design. Option C is far too long and uses inappropriate coding constraints. Option D is generally too short and too GC-rich for reliable, specific priming."
+      "explanation": "Primer annealing regions are typically chosen to balance specificity, melting/annealing behavior, and robust extension from the 3' end. Common design heuristics include roughly 18 to 25 bases, moderate GC content, avoiding long homopolymers, and a reasonably stable 3' end (often a G/C-rich end).\n\nRequiring exactly 20 bp beginning with ATG confuses primer design with coding-sequence design. The 50 to 100 bp answer is far too long and uses inappropriate coding constraints. The 10 to 15 bp answer is generally too short and too GC-rich for reliable, specific priming."
     },
     {
       "slug": "design-vs-fabrication-feasibility",
@@ -2083,7 +2083,7 @@
         "D": "A short extreme-GC region that forms strong secondary structure during synthesis and increases failure risk"
       },
       "answer": "D",
-      "explanation": "DNA synthesis feasibility depends on fabrication constraints that are not the same as expression-design constraints. Local regions with extreme GC content, repeats, or strong secondary structure can make synthesis and assembly much harder even when the sequence is otherwise biologically valid.\n\nOption A is not a typical synthesis blocker by itself. Option B is an expression issue, not a fabrication issue. Option C is a construct-design context issue and is not a reason a coding sequence itself would be hard to synthesize."
+      "explanation": "DNA synthesis feasibility depends on fabrication constraints that are not the same as expression-design constraints. Local regions with extreme GC content, repeats, or strong secondary structure can make synthesis and assembly much harder even when the sequence is otherwise biologically valid.\n\nHigh codon diversity is not a typical synthesis blocker by itself. Protein size is an expression issue, not a fabrication issue. Missing termination signals are a construct-design context issue, not a reason a coding sequence itself would be hard to synthesize."
     }
   ],
   "coding_sequence_design_and_optimization": [
@@ -2099,7 +2099,7 @@
         "D": "Most amino acids have synonymous codons, so reverse translation has many valid choices, while each codon still translates to one amino acid"
       },
       "answer": "D",
-      "explanation": "The genetic code is degenerate but unambiguous. Degenerate means multiple codons can encode the same amino acid. Unambiguous means each codon maps to exactly one amino acid. Therefore, reverse translation (protein → DNA) usually has many valid encodings, while translation (DNA → protein) does not.\n\nOption B is about replication errors, not reverse-translation design. Option C is false because codons do not encode multiple amino acids. Option D is false because codon preference does not eliminate synonymous alternatives."
+      "explanation": "The genetic code is degenerate but unambiguous. Degenerate means multiple codons can encode the same amino acid. Unambiguous means each codon maps to exactly one amino acid. Therefore, reverse translation (protein → DNA) usually has many valid encodings, while translation (DNA → protein) does not.\n\nRandom mutation during replication is about replication errors, not reverse-translation design. The claim that some codons encode multiple amino acids is false. One required codon per amino acid is false, because codon preference does not eliminate synonymous alternatives."
     },
     {
       "slug": "one-aa-one-codon-limitations",
@@ -2113,7 +2113,7 @@
         "D": "It can make lysine repeats inherently toxic, so E. coli cells cannot tolerate expression of this peptide segment"
       },
       "answer": "B",
-      "explanation": "Repeating the same synonymous codon for repeated amino acids can create long homopolymeric runs. In this case, repeated <pre>AAA</pre> codons generate a long run of A bases, which can cause synthesis and replication problems.\n\nA common fix is to alternate synonymous codons (for lysine, <pre>AAA</pre> and <pre>AAG</pre>) while preserving the protein sequence. Option B is incorrect because a poly-A run is low GC. Option C is false. Option D is false because <pre>AAA</pre> is not a rare lysine codon in E. coli."
+      "explanation": "Repeating the same synonymous codon for repeated amino acids can create long homopolymeric runs. In this case, repeated <pre>AAA</pre> codons generate a long run of A bases, which can cause synthesis and replication problems.\n\nA common fix is to alternate synonymous codons (for lysine, <pre>AAA</pre> and <pre>AAG</pre>) while preserving the protein sequence. An extremely GC-rich region is incorrect, because a poly-A run is low GC. Inherent toxicity of lysine repeats is false. A rare-codon failure is false, because <pre>AAA</pre> is not a rare lysine codon in E. coli."
     },
     {
       "slug": "guided-random-codon-selection",
@@ -2127,7 +2127,7 @@
         "D": "All leucine codons are equally likely, because any method using randomness must sample each codon at the same rate"
       },
       "answer": "A",
-      "explanation": "The lookup table implements weighted random sampling. Codons with more entries are selected more often, but lower-frequency codons still have nonzero probability and therefore still appear. This preserves host-biased codon usage while generating diverse sequence solutions.\n\nOption B is false because the method is probabilistic, not deterministic. Option C ignores the weighting. Option D is false because forbidden sequences can still arise by chance and must be checked separately."
+      "explanation": "The lookup table implements weighted random sampling. Codons with more entries are selected more often, but lower-frequency codons still have nonzero probability and therefore still appear. This preserves host-biased codon usage while generating diverse sequence solutions.\n\nAlways selecting the most common codon is false, because the method is probabilistic, not deterministic. Equal probability for every leucine codon ignores the weighting. Automatic avoidance of forbidden motifs is false, because they can still arise by chance and must be checked separately."
     },
     {
       "slug": "cai-measures-codon-bias",
@@ -2155,7 +2155,7 @@
         "D": "Add a premature stop codon upstream of the site, so translation ends before the enzyme recognition sequence begins"
       },
       "answer": "A",
-      "explanation": "The correct strategy is a synonymous substitution: change the DNA sequence while preserving the amino acid sequence. Glycine and leucine each have multiple codons, so the BsaI recognition sequence can be disrupted without changing the protein.\n\nOption B causes a frameshift. Option C truncates the protein. Option D changes glycine to lysine and therefore changes the protein sequence."
+      "explanation": "The correct strategy is a synonymous substitution: change the DNA sequence while preserving the amino acid sequence. Glycine and leucine each have multiple codons, so the BsaI recognition sequence can be disrupted without changing the protein.\n\nDeleting the six-base site causes a frameshift. A premature stop codon truncates the protein. Replacing the codon with AAA changes glycine to lysine and therefore changes the protein sequence."
     },
     {
       "slug": "multiple-competing-objectives",
@@ -2169,7 +2169,7 @@
         "D": "There is always one exact optimum sequence, but current computers are simply too slow to find it"
       },
       "answer": "A",
-      "explanation": "Coding-sequence design is usually a multi-objective optimization problem. For example, maximizing preferred codons can increase CAI but may also create homopolymer runs or introduce forbidden motifs. Fixing one issue may worsen a different score.\n\nThe result is typically a set of tradeoff solutions rather than one universally best sequence. Option B is false. Option C incorrectly assumes a single global best answer in practice. Option D is contradicted by known expression differences among synonymous variants."
+      "explanation": "Coding-sequence design is usually a multi-objective optimization problem. For example, maximizing preferred codons can increase CAI but may also create homopolymer runs or introduce forbidden motifs. Fixing one issue may worsen a different score.\n\nThe result is typically a set of tradeoff solutions rather than one universally best sequence. The claim that the genetic code lacks enough codons is false. One exact optimum assumes a single global best answer in practice. The claim that synonymous choices never affect expression is contradicted by known differences among synonymous variants."
     },
     {
       "slug": "rscu-vs-cai-distinction",
@@ -2183,7 +2183,7 @@
         "D": "RSCU is computed from protein frequencies, while CAI is computed from nucleotide codon frequencies in genes"
       },
       "answer": "A",
-      "explanation": "RSCU is a codon-level statistic that compares observed use of one synonymous codon to equal-use expectation. CAI is a gene-level summary score that combines codon adaptiveness values across a coding sequence.\n\nSo RSCU helps define codon preference in a reference set, while CAI scores how well one gene matches that preference pattern. Options B, C, and D are incorrect."
+      "explanation": "RSCU is a codon-level statistic that compares observed use of one synonymous codon to equal-use expectation. CAI is a gene-level summary score that combines codon adaptiveness values across a coding sequence.\n\nSo RSCU helps define codon preference in a reference set, while CAI scores how well one gene matches that preference pattern. The RNA-versus-DNA split, the claim that the two measures are identical, and the protein-frequency definition are all incorrect."
     },
     {
       "slug": "secondary-structure-affects-expression",
@@ -2197,7 +2197,7 @@
         "D": "Both sequences should express identically, because synonymous codon changes cannot affect protein production from one gene"
       },
       "answer": "A",
-      "explanation": "Synonymous codon changes can alter local RNA structure near the translation start region. Strong structure in this region can reduce access to the RBS and start codon and lower translation initiation efficiency. Weaker local structure often supports higher expression.\n\nOption B overgeneralizes mRNA stability and ignores the specific importance of start-region accessibility. Option C ignores well-established synonymous-codon effects on expression. Option D confuses translation-related effects with transcription initiation."
+      "explanation": "Synonymous codon changes can alter local RNA structure near the translation start region. Strong structure in this region can reduce access to the RBS and start codon and lower translation initiation efficiency. Weaker local structure often supports higher expression.\n\nCrediting stronger local structure overgeneralizes mRNA stability and ignores the specific importance of start-region accessibility. Identical expression ignores well-established synonymous-codon effects. Raising the transcription initiation rate confuses translation-related effects with transcription initiation."
     },
     {
       "slug": "codon-context-matters",
@@ -2211,7 +2211,7 @@
         "D": "Prefer the rarest codons whenever possible, because rare codons maximize context diversity and improve translation"
       },
       "answer": "A",
-      "explanation": "If neighboring codons influence translation performance, then optimizing each codon independently misses important interactions. A context-aware algorithm should evaluate windows (for example, codon pairs or short local segments) rather than only single positions.\n\nOption B is too narrow. Option C is incorrect because both single-codon bias and context effects can matter. Option D is unrelated to the stated evidence."
+      "explanation": "If neighboring codons influence translation performance, then optimizing each codon independently misses important interactions. A context-aware algorithm should evaluate windows (for example, codon pairs or short local segments) rather than only single positions.\n\nLooking only at the first codon is too narrow. Abandoning codon optimization is incorrect, because both single-codon bias and context effects can matter. Preferring the rarest codons is unrelated to the stated evidence."
     },
     {
       "slug": "iterative-generation-and-checking",
@@ -2225,7 +2225,7 @@
         "D": "The algorithm cannot run constraint checks, because the sequence changes during every iteration of the generation loop"
       },
       "answer": "A",
-      "explanation": "Weighted random selection can repeatedly favor common codons that create the same constraint violations, especially in repeated-amino-acid regions (for example, repeated lysine codons creating homopolymer-prone runs). The algorithm may therefore require many generate-and-test cycles before finding an acceptable sequence.\n\nOption B is false because different random seeds can produce different sequences. Option C is false because constraint checking is performed on each generated full sequence. Option D overstates the problem."
+      "explanation": "Weighted random selection can repeatedly favor common codons that create the same constraint violations, especially in repeated-amino-acid regions (for example, repeated lysine codons creating homopolymer-prone runs). The algorithm may therefore require many generate-and-test cycles before finding an acceptable sequence.\n\nOne fixed sequence is false, because different random seeds can produce different sequences. Invalid genes by default is false, because constraint checking is performed on each generated full sequence. Being unable to run constraint checks overstates the problem."
     }
   ],
   "verification_strategies_and_failure_modes": [
@@ -2249,9 +2249,9 @@
       "topic": "Recognizing that different validation rules apply to different parts of a composite design",
       "question": "A genetic construct has three regions: the RBS (5' UTR), the CDS\n(coding sequence), and the terminator. A developer considers applying\nInternalRBSChecker to the full construct.\n\nWhat is the problem with this approach?\n",
       "choices": {
-        "A": "The checker expects translated amino acid sequences as input, so it cannot evaluate DNA regions in a construct",
-        "B": "The checker only runs on short fragments and will fail whenever it is applied to a complete construct",
-        "C": "There is no scope issue here; the checker should be applied uniformly to every region of the construct",
+        "A": "The checker expects translated amino acid sequences as input, so DNA regions fall outside what it evaluates",
+        "B": "The checker runs on short fragments and fails when applied to a complete construct",
+        "C": "There is no scope issue here; the checker applies uniformly across the construct",
         "D": "The real RBS is intentionally present, so the checker would flag the construct and should be limited to downstream regions"
       },
       "answer": "D",

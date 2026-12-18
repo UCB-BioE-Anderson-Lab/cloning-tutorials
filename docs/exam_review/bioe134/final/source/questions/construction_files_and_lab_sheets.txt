@@ -11,7 +11,7 @@ choices:
   D: It replaces the need for wetlab protocols and experimental execution.
 answer: A
 explanation: |
-  A ConstructionFile represents the planned sequence of biological construction steps, such as PCR, digest, ligation, and transformation. This high-level representation can later be translated into LabSheets or robotic protocols. A is too low-level, B describes analysis data rather than build planning, and D is wrong because execution details are still needed.
+  A ConstructionFile represents the planned sequence of biological construction steps, such as PCR, digest, ligation, and transformation. This high-level representation can later be translated into LabSheets or robotic protocols. Controlling motors and calibration is too low-level, storing chromatograms describes analysis data rather than build planning, and replacing wetlab protocols is wrong because execution details are still needed.
 ---
 slug: cf_pcr_step_arguments
 difficulty: easy
@@ -83,7 +83,7 @@ choices:
   D: It ensures each product name is unique across all experiments.
 answer: C
 explanation: |
-  Named identifiers let the ConstructionFile describe logical inputs and outputs without depending on where the material happens to be stored or processed. Physical locations can be assigned later in a LabSheet or inventory-aware execution plan. A conflates naming with searchability, which is a side effect rather than the reason. B is wrong because names are often longer than location strings. D is tempting but wrong: the naming convention does not enforce uniqueness across all experiments, and that is not the primary purpose.
+  Named identifiers let the ConstructionFile describe logical inputs and outputs without depending on where the material happens to be stored or processed. Physical locations can be assigned later in a LabSheet or inventory-aware execution plan. A conflates naming with searchability, which is a side effect rather than the reason. Shortening the text is wrong, because names are often longer than location strings. Guaranteed uniqueness is tempting but wrong: the naming convention does not enforce uniqueness across all experiments, and that is not the primary purpose.
 ---
 slug: labsheet_groups_related_steps
 difficulty: medium
@@ -99,7 +99,7 @@ choices:
   D: The LabSheet organizes related CF steps into efficient wetlab work.
 answer: D
 explanation: |
-  LabSheets can combine related steps from one or more ConstructionFiles into a practical work session. This supports batching, reduces repeated work, and helps humans or robots execute similar operations together. A is unrelated to execution planning, B confuses DNA construction with chemical analysis, and C is wrong because labels become more important, not less.
+  LabSheets can combine related steps from one or more ConstructionFiles into a practical work session. This supports batching, reduces repeated work, and helps humans or robots execute similar operations together. Proving the plasmids share a sequence is unrelated to execution planning, turning the PCR into an LCMS assay confuses DNA construction with chemical analysis, and removing sample labels is wrong because labels become more important, not less.
 ---
 slug: cf_missing_intermediate_product
 difficulty: hard
@@ -121,7 +121,7 @@ choices:
   D: Mach1 should appear in the PCR step rather than the transform step.
 answer: C
 explanation: |
-  The workflow skips ligation. After digestion, the DNA usually needs to be ligated or otherwise assembled before transformation, especially if the goal is a circular plasmid product. Transforming the digest product directly would generally not produce the intended construct. A is wrong because named products are useful, B is wrong because SpeI belongs in the digest step, and D confuses a bacterial strain with a DNA template.
+  The workflow skips ligation. After digestion, the DNA usually needs to be ligated or otherwise assembled before transformation, especially if the goal is a circular plasmid product. Transforming the digest product directly would generally not produce the intended construct. Dropping the product name is wrong because named products are useful, moving SpeI to the transform step is wrong because SpeI belongs in the digest step, and moving Mach1 into the PCR step confuses a bacterial strain with a DNA template.
 ---
 slug: cf_vs_robot_transfer_detail
 difficulty: medium
@@ -135,4 +135,4 @@ choices:
   D: Aspirate 10 uL from well A1 and dispense it into well B1.
 answer: D
 explanation: |
-  A robotic protocol must specify low-level liquid transfers, including volumes and well positions. ConstructionFiles usually describe biological operations and named products at a higher level. A, B, and C are appropriate ConstructionFile-level concepts.
+  A robotic protocol must specify low-level liquid transfers, including volumes and well positions. ConstructionFiles usually describe biological operations and named products at a higher level. Cutting with SpeI, transforming Mach1, and naming the PCR product are all appropriate ConstructionFile-level concepts.

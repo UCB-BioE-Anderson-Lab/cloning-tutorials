@@ -3,7 +3,7 @@ slug: lcms_testing_protocol_output
 difficulty: easy
 topic: LCMS sample preparation workflow
 question: |
-  In the Analysis lecture testing protocol, cells are grown, induced, pelleted, and the supernatant is extracted with methanol before LCMS. What is the main purpose of this workflow?
+  In the standard testing protocol, cells are grown, induced, pelleted, and the supernatant is extracted with methanol before LCMS. What is the main purpose of this workflow?
 choices:
   A: To convert plasmids into sequencing-ready DNA fragments.
   B: To transform ligation products into antibiotic-resistant cells.
@@ -61,7 +61,7 @@ topic: Adducts and protonation states
 question: |
   You are doing a targeted LCMS search for a molecule with neutral mass M. You only search for the `[M+H]+` ion. The molecule is present, but the analysis fails to call a peak.
 
-  Which explanation is most consistent with the Analysis lecture?
+  Which explanation best accounts for the missed peak?
 choices:
   A: The compound must be absent because all molecules form `[M+H]+`.
   B: The compound may appear as another ion or adduct at the same retention time.
@@ -69,7 +69,7 @@ choices:
   D: MS2 fragmentation always removes the need to search MS1 ions.
 answer: B
 explanation: |
-  Molecules are not always observed only as `[M+H]+`. Multiple ions or adducts for the same molecule may be present at the same retention time. A is too absolute, C is false because retention time remains useful, and D overstates what MS2 can replace.
+  Molecules are not always observed only as `[M+H]+`. Multiple ions or adducts for the same molecule may be present at the same retention time. Declaring the compound absent is too absolute, ruling out retention time is false because it remains useful, and relying on MS2 alone overstates what fragmentation can replace.
 ---
 slug: ms1_vs_ms2_information
 difficulty: medium
@@ -111,4 +111,4 @@ choices:
   D: Ignore retention time because only mass matters in LCMS.
 answer: C
 explanation: |
-  A reliable peak call usually needs more than an m/z match. Retention time, peak shape, signal above background, and comparison to standards all matter. A and D ignore chromatography, and B overstates what a standard does.
+  A reliable peak call usually needs more than an m/z match. Retention time, peak shape, signal above background, and comparison to standards all matter. Calling the compound present on mass alone and disregarding retention time both ignore chromatography, and treating a standard as a substitute for MS2 overstates what a standard does.

@@ -17,7 +17,7 @@ slug: single_part_edit_bins
 difficulty: medium
 topic: Classes of single-part edits
 question: |
-  Which option is the best example of a single-part edit bin from the optimization lecture?
+  Which option is the best example of a single-part edit bin?
 choices:
   A: Rebuilding a whole pathway from newly synthesized DNA.
   B: Running LCMS again with a different solvent gradient.
@@ -25,7 +25,7 @@ choices:
   D: Changing the host strain and assay protocol together.
 answer: C
 explanation: |
-  A promoter scan changes one regulatory part while keeping the rest of the construct largely fixed. That fits the idea of a single-part edit bin. A is closer to prototyping, B is an analysis change, and D changes multiple experimental factors at once.
+  A promoter scan changes one regulatory part while keeping the rest of the construct largely fixed. That fits the idea of a single-part edit bin. Rebuilding the pathway from new DNA is closer to prototyping, a different solvent gradient is an analysis change, and changing strain and protocol together changes multiple experimental factors at once.
 ---
 slug: promoter_scan_reason
 difficulty: medium
@@ -53,7 +53,7 @@ choices:
   D: Every ortholog must use a completely different reaction mechanism.
 answer: C
 explanation: |
-  Orthologs are alternate proteins predicted to carry out the same or similar function, but they may differ in expression, folding, activity, localization, or compatibility with the host. A and B are too strong, and D is not required for an ortholog scan.
+  Orthologs are alternate proteins predicted to carry out the same or similar function, but they may differ in expression, folding, activity, localization, or compatibility with the host. Identical expression and a guaranteed drop in burden are both too strong, and a completely different mechanism is not required for an ortholog scan.
 ---
 slug: single_aa_variant_count
 difficulty: medium
@@ -81,7 +81,7 @@ choices:
   D: Combined choices create too many possible constructs to build.
 answer: D
 explanation: |
-  Combining multiple choices across several genes causes a combinatorial explosion. The number of constructs grows multiplicatively, so even modest choices can produce millions of variants. A is wrong because the growth is not merely linear, B is false, and C reverses the experimental problem.
+  Combining multiple choices across several genes causes a combinatorial explosion. The number of constructs grows multiplicatively, so even modest choices can produce millions of variants. Linear growth is wrong because the growth is combinatorial, the claim that most variants cannot be written as DNA is false, and removing the need for testing reverses the experimental problem.
 ---
 slug: golden_gate_editing_inputs
 difficulty: hard
@@ -104,7 +104,7 @@ choices:
   D: A promoter library is ranked by a kinetic simulation alone.
 answer: B
 explanation: |
-  The workflow amplifies the prototype-derived backbone and an edit part, assembles them by Golden Gate, and transforms the assembled product. It is an optimization edit built from an existing prototype. A ignores the use of pAPAP1, C confuses construction with analysis, and D incorrectly makes the workflow purely computational.
+  The workflow amplifies the prototype-derived backbone and an edit part, assembles them by Golden Gate, and transforms the assembled product. It is an optimization edit built from an existing prototype. Synthesizing a pathway from scratch ignores the use of pAPAP1, assigning an LCMS peak confuses construction with analysis, and ranking a promoter library by simulation makes the workflow purely computational.
 ---
 slug: apply_edit_library_scope
 difficulty: hard
@@ -118,4 +118,4 @@ choices:
   D: Replace all four proteins with ortholog sequences from a database scan.
 answer: A
 explanation: |
-  If the optional bin number is specified for the fourth protein, ApplyEditLibrary should generate ConstructionFiles for edits in that bin while using the prototype as the starting point. B describes exhaustive combinatorial construction, C changes the design objective, and D describes an ortholog replacement strategy for all bins rather than a targeted promoter edit.
+  If the optional bin number is specified for the fourth protein, ApplyEditLibrary should generate ConstructionFiles for edits in that bin while using the prototype as the starting point. Building every combination describes exhaustive combinatorial construction, rewriting the composition changes the design objective, and swapping all four proteins describes an ortholog replacement strategy across every bin rather than a targeted promoter edit.
