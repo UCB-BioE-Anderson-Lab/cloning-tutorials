@@ -21,13 +21,13 @@ question: |
   Roughly how long must a barcode be to label a library of about a billion members?
 choices:
   A: About 15 bases, since 4^15 is on the order of 10^9
-  B: About 9 bases, since 9 x 4 is close to 10^9
-  C: About 30 bases, since each base labels two members
-  D: About 20 bases, since 20^4 is on the order of 10^9
-  E: About 5 bases, since 4^5 covers a billion sequences
+  B: About 9 bases, one position for each power of ten
+  C: About 30 bases, since a barcode is read from both ends
+  D: About 20 bases, the usual length of a synthesized primer
+  E: About 4 bases, one for each of the four bases available
 answer: A
 explanation: |
-  The number of distinct barcodes is four raised to the length, so a billion needs about fifteen bases because four to the fifteenth is around a billion. This is the same product-across-positions arithmetic as library diversity, applied to a tag rather than to a design. Multiplying the length by four, or raising the length to the fourth power, both invert the roles of base count and position count.
+  The number of distinct barcodes is four raised to the length, so a billion needs about fifteen bases because four to the fifteenth is around a billion. This is the same product-across-positions arithmetic as library diversity, applied to a tag rather than to a design. One position per power of ten would suit a decimal code rather than a four-letter one, and the remaining answers take a length from synthesis practice instead of from the diversity that has to be labeled.
 ---
 slug: why_separate_barcode_from_gene
 difficulty: medium
