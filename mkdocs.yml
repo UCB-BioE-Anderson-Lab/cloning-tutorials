@@ -6,17 +6,26 @@ theme:
   name: material
   logo: images/logo.png
 
-# Everything under docs/ is copied verbatim into gh-pages, so anything that
-# lives here for the convenience of being beside the thing it builds would
-# otherwise be served as part of the site.  The site is what a student reads;
-# how it is authored is not part of it, and a public repository is already the
-# right place to read that.  Excluded here, still in the repository.
+# THE RULE (Chris, 2026-12-18): if a document is part of the student-facing
+# website, it goes on the website.  If it exists to facilitate MAKING the
+# website, it does not -- it stays public in the repository, which is where
+# that kind of file is read.
+#
+# Everything under docs/ is copied verbatim into gh-pages, so machinery kept
+# here for the convenience of sitting beside what it builds gets served unless
+# it is named below.  A file is student-facing if a student would read it:
+# image credits for photographs on a slide are, a schema note for the person
+# who edits the data file is not.  When a thing exists in both an authored and
+# a built form, the built form is the site's and the authored one is not.
 #
 # Two of these would also misbehave if served: npm installs the deck tools'
 # dependencies under docs/, so a deploy would publish ~84 packages whose
 # READMEs break `mkdocs build --strict`, and an .md file under lectures/
 # becomes a real page in the search index rather than an unlisted file.
 exclude_docs: |
+  C11-CONNECTOR.md
+  assets/data/readme.md
+  exam_review/*/*/source/
   lectures/AUTHORING.txt
   lectures/style/FIGURE-CONTRACT.md
   lectures/style/guide.html
