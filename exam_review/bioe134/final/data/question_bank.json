@@ -12,7 +12,7 @@
         "D": "It replaces the need for wetlab protocols and experimental execution."
       },
       "answer": "A",
-      "explanation": "A ConstructionFile represents the planned sequence of biological construction steps, such as PCR, digest, ligation, and transformation. This high-level representation can later be translated into LabSheets or robotic protocols. A is too low-level, B describes analysis data rather than build planning, and D is wrong because execution details are still needed."
+      "explanation": "A ConstructionFile represents the planned sequence of biological construction steps, such as PCR, digest, ligation, and transformation. This high-level representation can later be translated into LabSheets or robotic protocols. Controlling motors and calibration is too low-level, storing chromatograms describes analysis data rather than build planning, and replacing wetlab protocols is wrong because execution details are still needed."
     },
     {
       "slug": "cf_pcr_step_arguments",
@@ -68,7 +68,7 @@
         "D": "It ensures each product name is unique across all experiments."
       },
       "answer": "C",
-      "explanation": "Named identifiers let the ConstructionFile describe logical inputs and outputs without depending on where the material happens to be stored or processed. Physical locations can be assigned later in a LabSheet or inventory-aware execution plan. A conflates naming with searchability, which is a side effect rather than the reason. B is wrong because names are often longer than location strings. D is tempting but wrong: the naming convention does not enforce uniqueness across all experiments, and that is not the primary purpose."
+      "explanation": "Named identifiers let the ConstructionFile describe logical inputs and outputs without depending on where the material happens to be stored or processed. Physical locations can be assigned later in a LabSheet or inventory-aware execution plan. A conflates naming with searchability, which is a side effect rather than the reason. Shortening the text is wrong, because names are often longer than location strings. Guaranteed uniqueness is tempting but wrong: the naming convention does not enforce uniqueness across all experiments, and that is not the primary purpose."
     },
     {
       "slug": "labsheet_groups_related_steps",
@@ -82,7 +82,7 @@
         "D": "The LabSheet organizes related CF steps into efficient wetlab work."
       },
       "answer": "D",
-      "explanation": "LabSheets can combine related steps from one or more ConstructionFiles into a practical work session. This supports batching, reduces repeated work, and helps humans or robots execute similar operations together. A is unrelated to execution planning, B confuses DNA construction with chemical analysis, and C is wrong because labels become more important, not less."
+      "explanation": "LabSheets can combine related steps from one or more ConstructionFiles into a practical work session. This supports batching, reduces repeated work, and helps humans or robots execute similar operations together. Proving the plasmids share a sequence is unrelated to execution planning, turning the PCR into an LCMS assay confuses DNA construction with chemical analysis, and removing sample labels is wrong because labels become more important, not less."
     },
     {
       "slug": "cf_missing_intermediate_product",
@@ -96,7 +96,7 @@
         "D": "Mach1 should appear in the PCR step rather than the transform step."
       },
       "answer": "C",
-      "explanation": "The workflow skips ligation. After digestion, the DNA usually needs to be ligated or otherwise assembled before transformation, especially if the goal is a circular plasmid product. Transforming the digest product directly would generally not produce the intended construct. A is wrong because named products are useful, B is wrong because SpeI belongs in the digest step, and D confuses a bacterial strain with a DNA template."
+      "explanation": "The workflow skips ligation. After digestion, the DNA usually needs to be ligated or otherwise assembled before transformation, especially if the goal is a circular plasmid product. Transforming the digest product directly would generally not produce the intended construct. Dropping the product name is wrong because named products are useful, moving SpeI to the transform step is wrong because SpeI belongs in the digest step, and moving Mach1 into the PCR step confuses a bacterial strain with a DNA template."
     },
     {
       "slug": "cf_vs_robot_transfer_detail",
@@ -110,7 +110,7 @@
         "D": "Aspirate 10 uL from well A1 and dispense it into well B1."
       },
       "answer": "D",
-      "explanation": "A robotic protocol must specify low-level liquid transfers, including volumes and well positions. ConstructionFiles usually describe biological operations and named products at a higher level. A, B, and C are appropriate ConstructionFile-level concepts."
+      "explanation": "A robotic protocol must specify low-level liquid transfers, including volumes and well positions. ConstructionFiles usually describe biological operations and named products at a higher level. Cutting with SpeI, transforming Mach1, and naming the PCR product are all appropriate ConstructionFile-level concepts."
     }
   ],
   "inventory_samples_and_locations": [
@@ -126,7 +126,7 @@
         "D": "A robotic deck position where samples are placed for processing"
       },
       "answer": "B",
-      "explanation": "A Sample represents a stored aliquot with metadata such as the written label, side label, concentration or DNA type, construct identity, culture, and clone. A describes a Box, C describes an Experiment object, and D describes robotic deck layout rather than biological sample identity."
+      "explanation": "A Sample represents a stored aliquot with metadata such as the written label, side label, concentration or DNA type, construct identity, culture, and clone. A freezer box describes a Box, a complete experiment record describes an Experiment object, and a deck position describes robotic layout rather than biological sample identity."
     },
     {
       "slug": "clone_field_purpose",
@@ -140,7 +140,7 @@
         "D": "To identify the colony from which a sample was picked"
       },
       "answer": "D",
-      "explanation": "The clone field distinguishes independently isolated samples. Two colonies can be intended to contain the same construct but still differ because of mutation, assembly error, or other biological variation. A describes a location coordinate, B is not the purpose of the clone field, and C describes concentration or sample type metadata rather than clone identity."
+      "explanation": "The clone field distinguishes independently isolated samples. Two colonies can be intended to contain the same construct but still differ because of mutation, assembly error, or other biological variation. The row coordinate describes a location, the resistance marker is not the purpose of the clone field, and the oligo or miniprep label describes sample type metadata rather than clone identity."
     },
     {
       "slug": "concentration_enum_use",
@@ -154,7 +154,7 @@
         "D": "It converts every sample to a standard concentration before storage"
       },
       "answer": "A",
-      "explanation": "The enum serves two related purposes. First, it prevents misspellings and enforces consistent vocabulary, making validation straightforward. Second, each label encodes more than just molarity: it implies the procedure that produced the sample and what role it is expected to play. A miniprep yields a predictable amount based on plasmid copy number; a PCR product falls within a predictable range; oligos are used at standard working concentrations defined by protocol. Because these quantities are predictable in practice, and because instruments like Nanodrop are unreliable on small samples, there is little added value in recording an exact molarity. In an inverted-wetlab context, sample identities and locations are specified before the experiment runs, so one can anticipate that a tube will exist without yet being able to measure it. Using a label like zymo or uM100 is also more ergonomic when selecting samples: it conveys both the rough amount and the procedural context simultaneously. B is wrong because enums do not measure anything. C is wrong because physical labels still matter. D is wrong because the enum classifies the sample type; it does not physically normalize it."
+      "explanation": "The enum serves two related purposes. First, it prevents misspellings and enforces consistent vocabulary, making validation straightforward. Second, each label encodes more than just molarity: it implies the procedure that produced the sample and what role it is expected to play. A miniprep yields a predictable amount based on plasmid copy number; a PCR product falls within a predictable range; oligos are used at standard working concentrations defined by protocol. Because these quantities are predictable in practice, and because instruments like Nanodrop are unreliable on small samples, there is little added value in recording an exact molarity. In an inverted-wetlab context, sample identities and locations are specified before the experiment runs, so one can anticipate that a tube will exist without yet being able to measure it. Using a label like zymo or uM100 is also more ergonomic when selecting samples: it conveys both the rough amount and the procedural context simultaneously. Recording actual molarity is wrong, because enums do not measure anything. Removing the need for tube labels is wrong, because physical labels still matter. Standardizing concentration is wrong, because the enum classifies the sample type and does not physically normalize it."
     },
     {
       "slug": "box_location_coordinates",
@@ -168,7 +168,7 @@
         "D": "To record which restriction enzyme was used to digest the sample"
       },
       "answer": "C",
-      "explanation": "Row and column are physical coordinates inside a box or plate. They are needed to find, retrieve, or place a sample. A confuses location with sequence data, B describes thermocycler programming, and D describes a construction operation rather than storage position."
+      "explanation": "Row and column are physical coordinates inside a box or plate. They are needed to find, retrieve, or place a sample. Encoding the DNA sequence confuses location with sequence data, naming annealing temperature describes thermocycler programming, and recording the enzyme describes a construction operation rather than a storage position."
     },
     {
       "slug": "array_vs_hashmap_inventory",
@@ -182,7 +182,7 @@
         "D": "A 2D array makes lookup by construct name faster than a dictionary"
       },
       "answer": "B",
-      "explanation": "A box or plate is physically arranged as rows and columns, so a 2D array matches how humans and robots interact with it. It also supports operations such as iterating over a row or column. A is not guaranteed by the data structure alone, C is false, and D is backwards: dictionaries are generally the faster structure for direct lookup by key."
+      "explanation": "A box or plate is physically arranged as rows and columns, so a 2D array matches how humans and robots interact with it. It also supports operations such as iterating over a row or column. Unique names are not guaranteed by the data structure alone, the claim that a hashmap cannot hold metadata is false, and faster name lookup in an array is backwards: dictionaries are generally the faster structure for direct lookup by key."
     },
     {
       "slug": "inventory_lookup_maps",
@@ -196,7 +196,7 @@
         "D": "They allow the system to quickly look up where a construct is stored"
       },
       "answer": "D",
-      "explanation": "Lookup maps provide efficient access to common queries, such as finding all locations for a construct or retrieving concentration, clone, or culture information for a location. A is wrong because boxes and locations are still the underlying physical model. B is primer design, not inventory lookup. C confuses inventory with analysis."
+      "explanation": "Lookup maps provide efficient access to common queries, such as finding all locations for a construct or retrieving concentration, clone, or culture information for a location. Doing away with box and location records is wrong, because they are still the underlying physical model. Choosing primers is primer design, not inventory lookup. Producing an LCMS peak-call table confuses inventory with analysis."
     },
     {
       "slug": "inventory_overwrite_detection",
@@ -210,7 +210,7 @@
         "D": "ca4239 was renamed to match the incoming PCR product during the update"
       },
       "answer": "C",
-      "explanation": "Inventory write functions that do not check for occupied positions can silently overwrite existing records. The script placed a new sample at the position ca4239 occupied, replacing it in the data model without raising an error. A is wrong because inventory systems do not auto-purge records based on sample quality. C is wrong because exceeding box capacity would typically raise an error rather than silently evict records. D is wrong because sample renaming is not an automatic side effect of placing a new sample."
+      "explanation": "Inventory write functions that do not check for occupied positions can silently overwrite existing records. The script placed a new sample at the position ca4239 occupied, replacing it in the data model without raising an error. Auto-purging a degraded oligo is wrong, because inventory systems do not purge records based on sample quality. Eviction at capacity is wrong, because exceeding box capacity would typically raise an error rather than silently drop records. Automatic renaming is wrong, because renaming is not a side effect of placing a new sample."
     },
     {
       "slug": "tabular_vs_grid_inventory",
@@ -224,7 +224,7 @@
         "D": "The two views must always contain completely different sets of samples"
       },
       "answer": "A",
-      "explanation": "A tabular view is convenient for filtering and sorting by construct, concentration, culture, clone, box, or well. A grid view is convenient because it mirrors the physical layout of a box or plate. B and C assign the views to the wrong kinds of data. D is wrong because the two views can represent the same inventory in different forms."
+      "explanation": "A tabular view is convenient for filtering and sorting by construct, concentration, culture, clone, box, or well. A grid view is convenient because it mirrors the physical layout of a box or plate. The sequence-and-thermocycler split and the LCMS-and-plasmid-map split both assign the views to the wrong kinds of data. Requiring different sample sets is wrong, because the two views can represent the same inventory in different forms."
     }
   ],
   "wetlab_cloning_operations": [
@@ -232,7 +232,7 @@
       "slug": "cloning_workflow_order",
       "difficulty": "easy",
       "topic": "Ordering a basic cloning workflow",
-      "question": "Which sequence best matches the cloning workflow shown in the Wetlab Operations lecture?\n",
+      "question": "Which sequence best matches the standard wetlab cloning workflow?\n",
       "choices": {
         "A": "Sequencing → miniprep → colony picking → transformation → ligation → digestion → cleanup → PCR → gel",
         "B": "Digestion → transformation → PCR → sequencing → cleanup → colony picking → ligation → miniprep → gel",
@@ -240,7 +240,7 @@
         "D": "PCR → cleanup → digestion → cleanup → ligation → transformation → colony picking → miniprep → sequencing"
       },
       "answer": "D",
-      "explanation": "The wetlab cloning workflow proceeds from making DNA by PCR through cleanup, digestion, ligation, transformation, colony picking, miniprepping, and sequencing. A reverses the workflow, B scrambles dependent steps, and C inserts LCMS and chromatography, which are analysis methods rather than DNA cloning operations."
+      "explanation": "The wetlab cloning workflow proceeds from making DNA by PCR through cleanup, digestion, ligation, transformation, colony picking, miniprepping, and sequencing. The order beginning with sequencing reverses the workflow, the one beginning with digestion scrambles dependent steps, and the one holding LCMS and chromatography inserts analysis methods rather than DNA cloning operations."
     },
     {
       "slug": "pcr_reaction_components",
@@ -254,7 +254,7 @@
         "D": "DNA ladder, agarose gel, ethanol wash, spin column, and water"
       },
       "answer": "B",
-      "explanation": "PCR requires a DNA template, forward and reverse primers, a thermostable polymerase, dNTPs, buffer, and water. A mixes PCR with ligation and transformation components. C describes later transformation and sequencing materials. D describes gel or cleanup materials rather than the PCR reaction itself."
+      "explanation": "PCR requires a DNA template, forward and reverse primers, a thermostable polymerase, dNTPs, buffer, and water. A mixes PCR with ligation and transformation components. The list with plates, medium and cells describes later transformation and sequencing materials. The list with a ladder, gel and spin column describes cleanup materials rather than the PCR reaction itself."
     },
     {
       "slug": "thermocycler_program_as_protocol_parameter",
@@ -268,7 +268,7 @@
         "D": "It replaces the need to track the template and product sample identifiers."
       },
       "answer": "A",
-      "explanation": "In a software-facing lab workflow, the thermocycler program is structured execution metadata. Representing it as a named parameter makes the workflow easier to parse, validate, reuse, and schedule. B is wrong because primers still determine what is amplified, C invents an automatic sequence-inference capability, and D is wrong because sample identifiers are still required."
+      "explanation": "In a software-facing lab workflow, the thermocycler program is structured execution metadata. Representing it as a named parameter makes the workflow easier to parse, validate, reuse, and schedule. Independence from the primers is wrong because primers still determine what is amplified, automatic sequence inference invents a capability the instrument does not have, and dropping the identifiers is wrong because sample identifiers are still required."
     },
     {
       "slug": "gel_after_pcr_purpose",
@@ -282,7 +282,7 @@
         "D": "To introduce the PCR product into competent cells under antibiotic pressure."
       },
       "answer": "A",
-      "explanation": "A gel lets the experimentalist check whether PCR produced a band of the expected size. It is mainly a verification step before downstream construction. B describes digestion or assembly, C describes sequencing, and D describes transformation."
+      "explanation": "A gel lets the experimentalist check whether PCR produced a band of the expected size. It is mainly a verification step before downstream construction. Adding sticky ends describes digestion or assembly, producing a chromatogram describes sequencing, and introducing DNA into cells describes transformation."
     },
     {
       "slug": "dna_cleanup_purpose",
@@ -296,7 +296,7 @@
         "D": "To remove salts, enzymes, and small molecules while retaining the DNA."
       },
       "answer": "D",
-      "explanation": "DNA cleanup removes reaction components such as salts, buffers, enzymes, and small molecules while retaining and eluting the DNA. A describes sequencing, B describes transformation, and C describes PCR."
+      "explanation": "DNA cleanup removes reaction components such as salts, buffers, enzymes, and small molecules while retaining and eluting the DNA. Returning a GenBank file describes sequencing, introducing DNA into cells describes transformation, and amplifying with primers describes PCR."
     },
     {
       "slug": "digestion_and_ligation_roles",
@@ -310,7 +310,7 @@
         "D": "Digestion reads DNA sequence, while ligation edits chromatogram trace files."
       },
       "answer": "C",
-      "explanation": "Restriction enzymes cut DNA at specific sequence sites, producing fragments or ends that can be joined by ligase. A confuses digestion with PCR and gels. B confuses these steps with transformation and plating. D confuses construction steps with sequencing analysis."
+      "explanation": "Restriction enzymes cut DNA at specific sequence sites, producing fragments or ends that can be joined by ligase. Copying DNA by thermocycling confuses digestion with PCR and gels. Introducing DNA into cells confuses these steps with transformation and plating. Reading sequence and editing traces confuses construction steps with sequencing analysis."
     },
     {
       "slug": "transformation_selection_logic",
@@ -324,7 +324,7 @@
         "D": "To determine the complete sequence of the final plasmid."
       },
       "answer": "C",
-      "explanation": "Antibiotic selection is used so that cells carrying a construct with the appropriate resistance marker can grow, while many untransformed cells do not. A is PCR, B is gel electrophoresis, and D is sequencing."
+      "explanation": "Antibiotic selection is used so that cells carrying a construct with the appropriate resistance marker can grow, while many untransformed cells do not. Amplifying the insert is PCR, separating fragments by length is gel electrophoresis, and determining the full sequence is sequencing."
     },
     {
       "slug": "sequencing_as_verification_data",
@@ -338,7 +338,7 @@
         "D": "It converts the sequencing chromatogram into an LCMS peak table for pathway analysis."
       },
       "answer": "B",
-      "explanation": "In a software-facing construction workflow, sequencing is verification data linked to a specific clone or sample. That linkage lets later tools reason about which physical sample corresponds to the intended construct. B is false because colonies can differ, C is wrong because construction steps still need to be represented, and D confuses DNA verification with metabolomics analysis."
+      "explanation": "In a software-facing construction workflow, sequencing is verification data linked to a specific clone or sample. That linkage lets later tools reason about which physical sample corresponds to the intended construct. Making every colony identical is false because colonies can differ, removing the separate construction operations is wrong because those steps still need to be represented, and producing an LCMS peak table confuses DNA verification with metabolomics analysis."
     }
   ],
   "robotic_liquid_handling": [
@@ -354,7 +354,7 @@
         "D": "It synthesizes custom oligonucleotides directly from sequence files."
       },
       "answer": "B",
-      "explanation": "Liquid-handling robots automate pipetting operations such as aspirating, dispensing, mixing, and setting up reactions in defined containers. A describes gel electrophoresis, C describes LCMS analysis, and D describes oligonucleotide synthesis, not ordinary liquid handling."
+      "explanation": "Liquid-handling robots automate pipetting operations such as aspirating, dispensing, mixing, and setting up reactions in defined containers. Separating fragments by size describes gel electrophoresis, identifying metabolites by mass describes LCMS analysis, and making oligos from sequence files describes oligonucleotide synthesis, not ordinary liquid handling."
     },
     {
       "slug": "multichannel_alignment_requirement",
@@ -424,7 +424,7 @@
         "D": "Skip tips for mastermix entirely because the source reagent is shared."
       },
       "answer": "A",
-      "explanation": "Reusing one tip to distribute a shared mastermix from the same source into empty wells can be reasonable if there is no back-contamination risk. Different DNA templates should use fresh tips to avoid cross-contamination between samples. B and C would risk mixing templates, and D is physically impossible for ordinary pipetting."
+      "explanation": "Reusing one tip to distribute a shared mastermix from the same source into empty wells can be reasonable if there is no back-contamination risk. Different DNA templates should use fresh tips to avoid cross-contamination between samples. Reusing one tip for every template, and reusing tips for templates while changing them for mastermix, would both risk mixing templates, and skipping tips for the mastermix is physically impossible for ordinary pipetting."
     },
     {
       "slug": "deck_positions_and_gripper",
@@ -468,7 +468,7 @@
         "D": "Prototyping builds a new design, while optimization edits an existing prototype."
       },
       "answer": "D",
-      "explanation": "Prototyping is used when there is no existing DNA for the design, so the construct is built from scratch. Optimization starts from a prototype or CurrBest and makes edits to improve it. C reverses the relationship, B confuses build and analysis tasks, and A is too narrow and partly wrong."
+      "explanation": "Prototyping is used when there is no existing DNA for the design, so the construct is built from scratch. Optimization starts from a prototype or CurrBest and makes edits to improve it. Starting prototyping from existing DNA reverses the relationship, splitting the two between LCMS and sequencing confuses build and analysis tasks, and limiting prototyping to expression tuning is too narrow and partly wrong."
     },
     {
       "slug": "currbest_role_in_dbtl",
@@ -482,7 +482,7 @@
         "D": "The final sequencing result produced after all variants have been discarded."
       },
       "answer": "A",
-      "explanation": "CurrBest is the current best prototype or design against which new variants are compared. It provides a starting point for incremental editing. B describes a build artifact collection, C describes an instrument setting, and D treats CurrBest as a final analysis record rather than an optimization baseline."
+      "explanation": "CurrBest is the current best prototype or design against which new variants are compared. It provides a starting point for incremental editing. The list of ConstructionFiles describes a build artifact collection, the highest-signal setting describes an instrument setting, and the final sequencing result treats CurrBest as a closing analysis record rather than an optimization baseline."
     },
     {
       "slug": "why_single_element_edits_are_faster",
@@ -496,7 +496,7 @@
         "D": "It replaces LCMS testing with a deterministic prediction of product titer."
       },
       "answer": "C",
-      "explanation": "Optimization can reuse a prototype that is already close to the desired variant, so only a focused edit may be needed. A is too strong because edits still require wetlab work and verification. B is not generally true. D is wrong because optimization still requires testing."
+      "explanation": "Optimization can reuse a prototype that is already close to the desired variant, so only a focused edit may be needed. Avoiding every wetlab step is too strong, because edits still require wetlab work and verification. Changing only the host strain is not generally true. Replacing LCMS testing with prediction is wrong, because optimization still requires testing."
     },
     {
       "slug": "prototyping_manages_risk",
@@ -510,7 +510,7 @@
         "D": "Editing every position in a protein before any experimental build is started."
       },
       "answer": "B",
-      "explanation": "In prototyping, the first build must handle uncertainty about whether the composition, construct, and pathway will function at all. The goal is to get a plausible working starting point. A narrows the idea to analysis safety, C is impossible because design requires choices, and D describes exhaustive mutagenesis rather than risk-managed prototyping."
+      "explanation": "In prototyping, the first build must handle uncertainty about whether the composition, construct, and pathway will function at all. The goal is to get a plausible working starting point. Measuring only safe compounds narrows the idea to analysis safety, waiting for the exact best construct is impossible because design requires choices, and editing every position describes exhaustive mutagenesis rather than risk-managed prototyping."
     },
     {
       "slug": "optimization_incremental_improvement",
@@ -524,7 +524,7 @@
         "D": "Remove all variants except the original untested construct."
       },
       "answer": "B",
-      "explanation": "Optimization tries to improve an existing design through targeted changes, such as tuning regulation, relieving bottlenecks, or balancing protein abundance. A is unrelated to biological optimization, C contradicts the DBTL cycle, and D prevents improvement."
+      "explanation": "Optimization tries to improve an existing design through targeted changes, such as tuning regulation, relieving bottlenecks, or balancing protein abundance. Replacing the workflow with a new file format is unrelated to biological optimization, skipping Test and Learn contradicts the DBTL cycle, and discarding every variant prevents improvement."
     },
     {
       "slug": "dbtl_artifacts_by_stage",
@@ -547,12 +547,12 @@
       "question": "A team has a working three-gene prototype that produces a low but measurable amount of product. They propose this next step:\n\n\"Discard the prototype, synthesize a completely new three-gene construct from scratch with different promoters and orthologs for all genes, and compare it only to the old LCMS file.\"\n\nWhat is the main problem with calling this an optimization experiment?\n",
       "choices": {
         "A": "It changes too many factors at once and loses the incremental comparison to CurrBest.",
-        "B": "It uses LCMS, which the lecture defines as appropriate only during initial prototyping.",
+        "B": "It uses LCMS, which is appropriate only during initial prototyping.",
         "C": "It includes promoter edits, which cannot be applied after a prototype is confirmed.",
         "D": "It compares constructs across cycles, which is not valid once any product is detected."
       },
       "answer": "A",
-      "explanation": "Optimization is most useful when it makes interpretable incremental edits relative to CurrBest. Changing promoters and orthologs for all genes at once makes it hard to attribute any change in performance and gives up the efficiency of editing the existing prototype. B is wrong because LCMS is central to testing. C is false because promoter changes are common optimization edits. D is wrong because comparison is the point of optimization."
+      "explanation": "Optimization is most useful when it makes interpretable incremental edits relative to CurrBest. Changing promoters and orthologs for all genes at once makes it hard to attribute any change in performance and gives up the efficiency of editing the existing prototype. Rejecting LCMS is wrong, because it is central to testing. Ruling out promoter edits is false, because promoter changes are common optimization edits. Rejecting comparison across cycles is wrong, because comparison is the point of optimization."
     },
     {
       "slug": "plateau_and_theoretical_limits",
@@ -566,7 +566,7 @@
         "D": "Optimization guarantees that theoretical maximum yield is reached."
       },
       "answer": "C",
-      "explanation": "Early optimization often has many possible improvements, such as relieving bottlenecks or balancing expression. As the design improves, remaining gains may become smaller or limited by biology. A and D overstate predictability, and B stops too early because detectable product is often only a starting point."
+      "explanation": "Early optimization often has many possible improvements, such as relieving bottlenecks or balancing expression. As the design improves, remaining gains may become smaller or limited by biology. Equal improvement after every edit and a guaranteed theoretical maximum both overstate predictability, and stopping at the first detectable product stops too early, since detectable product is often only a starting point."
     }
   ],
   "optimization_edit_libraries": [
@@ -588,7 +588,7 @@
       "slug": "single_part_edit_bins",
       "difficulty": "medium",
       "topic": "Classes of single-part edits",
-      "question": "Which option is the best example of a single-part edit bin from the optimization lecture?\n",
+      "question": "Which option is the best example of a single-part edit bin?\n",
       "choices": {
         "A": "Rebuilding a whole pathway from newly synthesized DNA.",
         "B": "Running LCMS again with a different solvent gradient.",
@@ -596,7 +596,7 @@
         "D": "Changing the host strain and assay protocol together."
       },
       "answer": "C",
-      "explanation": "A promoter scan changes one regulatory part while keeping the rest of the construct largely fixed. That fits the idea of a single-part edit bin. A is closer to prototyping, B is an analysis change, and D changes multiple experimental factors at once."
+      "explanation": "A promoter scan changes one regulatory part while keeping the rest of the construct largely fixed. That fits the idea of a single-part edit bin. Rebuilding the pathway from new DNA is closer to prototyping, a different solvent gradient is an analysis change, and changing strain and protocol together changes multiple experimental factors at once."
     },
     {
       "slug": "promoter_scan_reason",
@@ -624,7 +624,7 @@
         "D": "Every ortholog must use a completely different reaction mechanism."
       },
       "answer": "C",
-      "explanation": "Orthologs are alternate proteins predicted to carry out the same or similar function, but they may differ in expression, folding, activity, localization, or compatibility with the host. A and B are too strong, and D is not required for an ortholog scan."
+      "explanation": "Orthologs are alternate proteins predicted to carry out the same or similar function, but they may differ in expression, folding, activity, localization, or compatibility with the host. Identical expression and a guaranteed drop in burden are both too strong, and a completely different mechanism is not required for an ortholog scan."
     },
     {
       "slug": "single_aa_variant_count",
@@ -632,7 +632,7 @@
       "topic": "Counting single-amino-acid variants",
       "question": "A construct encodes one 300-amino-acid protein. If the first amino acid is not varied and each remaining position can be changed to any of the other 19 amino acids, how many single-AA variants are possible?\n",
       "choices": {
-        "A": 300,
+        "A": "300",
         "B": "5,681",
         "C": "5,700",
         "D": "6,000"
@@ -652,7 +652,7 @@
         "D": "Combined choices create too many possible constructs to build."
       },
       "answer": "D",
-      "explanation": "Combining multiple choices across several genes causes a combinatorial explosion. The number of constructs grows multiplicatively, so even modest choices can produce millions of variants. A is wrong because the growth is not merely linear, B is false, and C reverses the experimental problem."
+      "explanation": "Combining multiple choices across several genes causes a combinatorial explosion. The number of constructs grows multiplicatively, so even modest choices can produce millions of variants. Linear growth is wrong because the growth is combinatorial, the claim that most variants cannot be written as DNA is false, and removing the need for testing reverses the experimental problem."
     },
     {
       "slug": "golden_gate_editing_inputs",
@@ -666,7 +666,7 @@
         "D": "A promoter library is ranked by a kinetic simulation alone."
       },
       "answer": "B",
-      "explanation": "The workflow amplifies the prototype-derived backbone and an edit part, assembles them by Golden Gate, and transforms the assembled product. It is an optimization edit built from an existing prototype. A ignores the use of pAPAP1, C confuses construction with analysis, and D incorrectly makes the workflow purely computational."
+      "explanation": "The workflow amplifies the prototype-derived backbone and an edit part, assembles them by Golden Gate, and transforms the assembled product. It is an optimization edit built from an existing prototype. Synthesizing a pathway from scratch ignores the use of pAPAP1, assigning an LCMS peak confuses construction with analysis, and ranking a promoter library by simulation makes the workflow purely computational."
     },
     {
       "slug": "apply_edit_library_scope",
@@ -680,7 +680,7 @@
         "D": "Replace all four proteins with ortholog sequences from a database scan."
       },
       "answer": "A",
-      "explanation": "If the optional bin number is specified for the fourth protein, ApplyEditLibrary should generate ConstructionFiles for edits in that bin while using the prototype as the starting point. B describes exhaustive combinatorial construction, C changes the design objective, and D describes an ortholog replacement strategy for all bins rather than a targeted promoter edit."
+      "explanation": "If the optional bin number is specified for the fourth protein, ApplyEditLibrary should generate ConstructionFiles for edits in that bin while using the prototype as the starting point. Building every combination describes exhaustive combinatorial construction, rewriting the composition changes the design objective, and swapping all four proteins describes an ortholog replacement strategy across every bin rather than a targeted promoter edit."
     }
   ],
   "lcms_measurement_and_peak_calling": [
@@ -688,7 +688,7 @@
       "slug": "lcms_testing_protocol_output",
       "difficulty": "easy",
       "topic": "LCMS sample preparation workflow",
-      "question": "In the Analysis lecture testing protocol, cells are grown, induced, pelleted, and the supernatant is extracted with methanol before LCMS. What is the main purpose of this workflow?\n",
+      "question": "In the standard testing protocol, cells are grown, induced, pelleted, and the supernatant is extracted with methanol before LCMS. What is the main purpose of this workflow?\n",
       "choices": {
         "A": "To convert plasmids into sequencing-ready DNA fragments.",
         "B": "To transform ligation products into antibiotic-resistant cells.",
@@ -744,7 +744,7 @@
       "slug": "multiple_ions_same_molecule",
       "difficulty": "hard",
       "topic": "Adducts and protonation states",
-      "question": "You are doing a targeted LCMS search for a molecule with neutral mass M. You only search for the `[M+H]+` ion. The molecule is present, but the analysis fails to call a peak.\n\nWhich explanation is most consistent with the Analysis lecture?\n",
+      "question": "You are doing a targeted LCMS search for a molecule with neutral mass M. You only search for the `[M+H]+` ion. The molecule is present, but the analysis fails to call a peak.\n\nWhich explanation best accounts for the missed peak?\n",
       "choices": {
         "A": "The compound must be absent because all molecules form `[M+H]+`.",
         "B": "The compound may appear as another ion or adduct at the same retention time.",
@@ -752,7 +752,7 @@
         "D": "MS2 fragmentation always removes the need to search MS1 ions."
       },
       "answer": "B",
-      "explanation": "Molecules are not always observed only as `[M+H]+`. Multiple ions or adducts for the same molecule may be present at the same retention time. A is too absolute, C is false because retention time remains useful, and D overstates what MS2 can replace."
+      "explanation": "Molecules are not always observed only as `[M+H]+`. Multiple ions or adducts for the same molecule may be present at the same retention time. Declaring the compound absent is too absolute, ruling out retention time is false because it remains useful, and relying on MS2 alone overstates what fragmentation can replace."
     },
     {
       "slug": "ms1_vs_ms2_information",
@@ -794,7 +794,7 @@
         "D": "Ignore retention time because only mass matters in LCMS."
       },
       "answer": "C",
-      "explanation": "A reliable peak call usually needs more than an m/z match. Retention time, peak shape, signal above background, and comparison to standards all matter. A and D ignore chromatography, and B overstates what a standard does."
+      "explanation": "A reliable peak call usually needs more than an m/z match. Retention time, peak shape, signal above background, and comparison to standards all matter. Calling the compound present on mass alone and disregarding retention time both ignore chromatography, and treating a standard as a substitute for MS2 overstates what a standard does."
     }
   ],
   "metabolomics_inference_for_pathways": [
@@ -816,7 +816,7 @@
       "slug": "chemicals_of_interest_definition",
       "difficulty": "medium",
       "topic": "Chemicals of interest for pathway testing",
-      "question": "In the Analysis lecture, why define a set of Chemicals of Interest before analyzing LCMS or GCMS data?\n",
+      "question": "Why define a set of Chemicals of Interest before analyzing LCMS or GCMS data?\n",
       "choices": {
         "A": "To avoid collecting retention-time information from the instrument.",
         "B": "To target analysis toward metabolites explainable by the pathway model.",
@@ -830,7 +830,7 @@
       "slug": "feeding_experiment_positive_control",
       "difficulty": "medium",
       "topic": "Feeding experiments as observability controls",
-      "question": "Why would the Analysis lecture grow wildtype cells in the presence of a Chemical of Interest?\n",
+      "question": "Why would you grow wildtype cells in the presence of a Chemical of Interest?\n",
       "choices": {
         "A": "To prove that the wildtype strain already contains every heterologous pathway gene.",
         "B": "To force the wildtype strain to permanently synthesize the pathway chemical.",
@@ -858,12 +858,12 @@
       "slug": "on_pathway_metabolites",
       "difficulty": "medium",
       "topic": "On-pathway metabolite labels",
-      "question": "What makes a metabolite \"on-pathway\" in the pathway-analysis framework from the lecture?\n",
+      "question": "What makes a metabolite \"on-pathway\" in the pathway-analysis framework?\n",
       "choices": {
-        "A": "It is any compound that appears in a commercial standard database.",
-        "B": "It has the same retention time as every molecule in the sample.",
+        "A": "It is a compound that appears in a commercial standard database.",
+        "B": "It has the same retention time as the starting material.",
         "C": "It contains carbon from the starting material along the modeled route.",
-        "D": "It is always native to the host before engineering begins."
+        "D": "It is native to the host before engineering begins."
       },
       "answer": "C",
       "explanation": "On-pathway metabolites are related to the modeled conversion from starting material to product and contain carbon from that route. They may be native, overexpressed, or novel. Being purchasable or native is not sufficient, and retention time alone does not define pathway membership."
@@ -872,7 +872,7 @@
       "slug": "side_product_definition",
       "difficulty": "medium",
       "topic": "Side-products in synthetic pathways",
-      "question": "Which example best matches the lecture definition of a side-product?\n",
+      "question": "Which example best matches the definition of a side-product?\n",
       "choices": {
         "A": "A native enzyme modifies a novel pathway intermediate.",
         "B": "A plasmid fails sequencing after a miniprep.",
@@ -886,7 +886,7 @@
       "slug": "by_product_definition",
       "difficulty": "medium",
       "topic": "By-products from introduced enzymes",
-      "question": "Which scenario best matches the lecture definition of a by-product?\n",
+      "question": "Which scenario best matches the definition of a by-product?\n",
       "choices": {
         "A": "A native enzyme in the host degrades a fed chemical before LCMS injection.",
         "B": "An introduced enzyme converts an unintended substrate into a novel unintended product.",
@@ -944,7 +944,7 @@
       "slug": "inchi_deterministic_identifier",
       "difficulty": "medium",
       "topic": "Deterministic chemical identifiers",
-      "question": "In the Atoms and Bits lecture, InChI was compared to a hash code of a chemical structure. What was the point of that comparison?\n",
+      "question": "InChI is often compared to a hash code of a chemical structure. What was the point of that comparison?\n",
       "choices": {
         "A": "InChI is mainly used for robotic pipetting instructions.",
         "B": "InChI is easier than SMILES for humans to sketch by hand.",
@@ -952,7 +952,7 @@
         "D": "InChI stores LCMS retention time for each molecule."
       },
       "answer": "C",
-      "explanation": "The lecture contrasts SMILES as human-readable and writable with InChI as more deterministic, like a structural identifier. InChI is not a robot protocol, not generally easier to handwrite, and does not store chromatographic retention times."
+      "explanation": "SMILES is human-readable and writable, while InChI is more deterministic, much like a structural identifier. InChI is not a robot protocol, not generally easier to handwrite, and does not store chromatographic retention times."
     },
     {
       "slug": "implicit_hydrogens_in_smiles",
@@ -1017,9 +1017,9 @@
       "question": "A synthesis algorithm stores one molecule in its enol form and another database stores the equivalent keto form. What problem can this create if structures are not standardized?\n",
       "choices": {
         "A": "The algorithm may fail to recognize equivalent chemicals as matching.",
-        "B": "The algorithm must convert every reaction into a PCR protocol.",
-        "C": "The molecule will lose all stereochemical information permanently.",
-        "D": "The molecule cannot be represented by any graph or string."
+        "B": "The algorithm converts the reaction into a PCR protocol.",
+        "C": "The molecule loses its stereochemical information permanently.",
+        "D": "The molecule becomes impossible to represent as a graph or string."
       },
       "answer": "A",
       "explanation": "Tautomers can be different representations of related or equivalent chemical forms. If a synthesis algorithm does not standardize these representations, it may treat the same chemical entity as different entries and miss matches between reactions, metabolites, or products. The other options introduce unrelated or overly absolute claims."
@@ -1052,7 +1052,7 @@
         "D": "Two SMILES with the same atoms always represent the same constitutional isomer."
       },
       "answer": "C",
-      "explanation": "SMILES traverses the molecular graph starting from any atom in any order, producing different but equivalent strings for the same molecule. This is why canonicalization exists — to produce one consistent string per structure. D is wrong because different constitutional isomers can have identical atom counts (ethanol and dimethyl ether are both C2H6O but have different connectivity)."
+      "explanation": "SMILES traverses the molecular graph starting from any atom in any order, producing different but equivalent strings for the same molecule. This is why canonicalization exists — to produce one consistent string per structure. Equal atom counts implying the same isomer is wrong, because different constitutional isomers can have identical atom counts (ethanol and dimethyl ether are both C2H6O but have different connectivity)."
     },
     {
       "slug": "implicit_hydrogens_query_mismatch",
@@ -1061,9 +1061,9 @@
       "question": "In a molecular graph with implicit hydrogens, hydrogen count is inferred from valence rather than stored as nodes. Why does this matter when writing a substructure query?\n",
       "choices": {
         "A": "Implicit hydrogens are counted twice during molecular weight calculations.",
-        "B": "A query specifying an explicit hydrogen neighbor will not match a graph where that hydrogen is implicit.",
-        "C": "Substructure queries skip all carbon atoms that carry any implicit hydrogens.",
-        "D": "Implicit hydrogens prevent a molecule from being serialized back to SMILES."
+        "B": "A query naming an explicit hydrogen will not match a graph where it is implicit.",
+        "C": "Substructure queries skip carbon atoms carrying implicit hydrogens.",
+        "D": "Implicit hydrogens block serialization back to SMILES."
       },
       "answer": "B",
       "explanation": "Substructure matching works on graph nodes. A query atom that requires a hydrogen neighbor will only match if that hydrogen exists as an explicit node in the target graph. When hydrogens are implicit — present in the valence count but absent as nodes — the query sees no hydrogen node and the match fails. Making hydrogens explicit before searching is one way to resolve this."
@@ -1152,7 +1152,7 @@
         "D": "It designs primers for every possible CRISPR targeting plasmid."
       },
       "answer": "C",
-      "explanation": "The synthesis approach in the lecture is bottom-up: start with a source strain's native or available metabolites, then enumerate chemicals that become reachable through known or hypothesized enzymatic reactions. Retrobiosynthesis more typically starts with a target product and works backward."
+      "explanation": "The synthesis approach here is bottom-up: start with a source strain's native or available metabolites, then enumerate chemicals that become reachable through known or hypothesized enzymatic reactions. Retrobiosynthesis more typically starts with a target product and works backward."
     },
     {
       "slug": "native_metabolites_shell_zero",
@@ -1180,7 +1180,7 @@
         "D": "When all required substrates are currently reachable."
       },
       "answer": "D",
-      "explanation": "A reaction is enabled when the metabolites required on the substrate side are available in the reachable set. The basic expansion described in the lecture is about reachability, not ranking by thermodynamics or expression level."
+      "explanation": "A reaction is enabled when the metabolites required on the substrate side are available in the reachable set. The basic expansion is about reachability, not ranking by thermodynamics or expression level."
     },
     {
       "slug": "chemical_to_shell_map",
@@ -1272,7 +1272,7 @@
       "slug": "cascade_vs_pathway_scope",
       "difficulty": "easy",
       "topic": "Cascades versus pathways",
-      "question": "How does a Cascade differ from a Pathway in the synthesis lecture?\n",
+      "question": "How does a Cascade differ from a Pathway?\n",
       "choices": {
         "A": "A Pathway is all possible routes; a Cascade is one route.",
         "B": "A Cascade is all routes; a Pathway is one specific route.",
@@ -1300,7 +1300,7 @@
       "slug": "pathway_as_design_objective",
       "difficulty": "medium",
       "topic": "Pathways as design objectives",
-      "question": "Why does the lecture say a Pathway ultimately becomes the design objective?\n",
+      "question": "Why does a Pathway ultimately become the design objective?\n",
       "choices": {
         "A": "A Pathway can be mapped to enzymes, a composition, a construct, and DNA.",
         "B": "A Pathway directly stores the freezer location of each strain sample.",
@@ -1330,9 +1330,9 @@
       "topic": "Pathway selection beyond shortest route",
       "question": "A target chemical has two possible pathways. Pathway 1 uses two reactions but requires an enzyme with no known functional expression in the host. Pathway 2 uses four reactions with enzymes that are well characterized in the host.\n\nWhat is the best interpretation?\n",
       "choices": {
-        "A": "Pathway 1 must be selected because it has fewer reaction steps.",
-        "B": "Both pathways must be discarded because neither is native.",
-        "C": "The cascade cannot contain pathways of different lengths.",
+        "A": "Pathway 1 is the better choice because it has fewer reaction steps.",
+        "B": "Neither pathway is usable, because neither is native.",
+        "C": "A cascade holds pathways of a single length.",
         "D": "Pathway 2 may be more practical despite using more reactions."
       },
       "answer": "D",
@@ -1416,9 +1416,9 @@
       "topic": "Explicit hydrogens in SMARTS patterns",
       "question": "Why does a SMARTS pattern often need hydrogens written explicitly when the hydrogen is part of the intended match?\n",
       "choices": {
-        "A": "SMARTS cannot represent heavy atoms without hydrogens attached.",
-        "B": "Hydrogens in SMARTS always indicate chromatographic retention time.",
-        "C": "SMARTS converts every implicit hydrogen into a separate enzyme.",
+        "A": "SMARTS represents a heavy atom only with its hydrogens attached.",
+        "B": "Hydrogens in SMARTS indicate chromatographic retention time.",
+        "C": "SMARTS converts an implicit hydrogen into a separate enzyme.",
         "D": "In a pattern, an omitted atom is unconstrained rather than absent."
       },
       "answer": "D",
@@ -1490,8 +1490,8 @@
       "choices": {
         "A": "It may encode chemistry without enzyme-substrate specificity constraints.",
         "B": "It stores only LCMS retention times and not molecular structures.",
-        "C": "It requires every substrate to be a native metabolite of E. coli.",
-        "D": "It prevents any product from being represented as a graph."
+        "C": "It requires substrates to be native metabolites of E. coli.",
+        "D": "It prevents a product from being represented as a graph."
       },
       "answer": "A",
       "explanation": "A reaction operator can describe a possible chemical transformation, but enzymes do not act on every molecule that matches the abstract chemistry. Active-site geometry, binding, cofactors, and expression can restrict what actually happens. The other choices misstate what reaction operators represent."
@@ -1500,7 +1500,7 @@
       "slug": "enzyme_specificity_not_binary",
       "difficulty": "medium",
       "topic": "Enzyme specificity as graded rather than binary",
-      "question": "The Synthesis II lecture describes TyrB as having broad specificity. What is the best interpretation of that statement?\n",
+      "question": "TyrB is described as having broad specificity. What is the best interpretation of that statement?\n",
       "choices": {
         "A": "TyrB accepts every possible substrate with the same rate.",
         "B": "TyrB can act on multiple substrates with different efficiencies.",
@@ -1508,7 +1508,7 @@
         "D": "TyrB catalyzes only one reaction in all contexts."
       },
       "answer": "B",
-      "explanation": "Broad specificity means the enzyme may accept several related substrates, but not equally well. The lecture emphasizes that specificity is not simply binary; different substrates may have different kcat/Km-like behavior or may be below detection. A, C, and D are too absolute."
+      "explanation": "Broad specificity means the enzyme may accept several related substrates, but not equally well. Specificity is not simply binary: different substrates may have different kcat/Km-like behavior or may be below detection. The same rate for every substrate, activity only on synthetic substrates, and a single reaction in all contexts are each too absolute."
     },
     {
       "slug": "observed_false_meaning",
@@ -1536,7 +1536,7 @@
         "D": "Non-native reactions are excluded from all biochemical models."
       },
       "answer": "A",
-      "explanation": "The lecture emphasizes that databases usually lack complete observations for non-native substrates, synthetic substrates, and complex enzyme systems. This makes it hard to know whether an enzyme will accept a new molecule. The other options are too broad or false."
+      "explanation": "Databases usually lack complete observations for non-native substrates, synthetic substrates, and complex enzyme systems. This makes it hard to know whether an enzyme will accept a new molecule. The other options are too broad or false."
     },
     {
       "slug": "side_products_from_specificity",
@@ -1558,9 +1558,9 @@
       "topic": "Structural basis for specificity limits",
       "question": "A reaction operator matches two substrates equally well at the graph-pattern level, but the enzyme accepts only one of them. What explanation best fits the enzyme-specificity limitation?\n",
       "choices": {
-        "A": "The non-accepted substrate cannot contain atoms or bonds.",
-        "B": "The accepted substrate must have been produced by PCR.",
-        "C": "The reaction operator must have measured the wrong retention time.",
+        "A": "The non-accepted substrate lacks the atoms or bonds for any reaction.",
+        "B": "The accepted substrate was produced by PCR.",
+        "C": "The reaction operator measured the wrong retention time.",
         "D": "The non-accepted substrate may not fit the enzyme active site properly."
       },
       "answer": "D",
@@ -1586,9 +1586,9 @@
       "topic": "Why model enzyme function",
       "question": "Which use best motivates modeling enzyme function rather than relying only on reaction operators?\n",
       "choices": {
-        "A": "To guarantee that every LCMS peak has a single correct database identity.",
-        "B": "To replace all wetlab testing with a deterministic final answer.",
-        "C": "To convert every molecule into an executable robot protocol.",
+        "A": "To give an LCMS peak a single correct database identity.",
+        "B": "To replace wetlab testing with a deterministic final answer.",
+        "C": "To convert a molecule into an executable robot protocol.",
         "D": "To predict reachable compounds, side products, and plausible enzyme-substrate matches."
       },
       "answer": "D",
@@ -1700,10 +1700,10 @@
       "topic": "When deterministic models are appropriate",
       "question": "When is a deterministic mass action model most appropriate compared with a discrete stochastic simulation?\n",
       "choices": {
-        "A": "When the system contains exactly one molecule of every chemical species.",
+        "A": "When the system contains single molecules of each chemical species.",
         "B": "When reaction timing must be sampled as individual random events.",
         "C": "When the model is only storing a list of reachable metabolites.",
-        "D": "When molecule counts are large enough that continuous concentrations are a good approximation."
+        "D": "When molecule counts are large enough for continuous concentrations to approximate well."
       },
       "answer": "D",
       "explanation": "Deterministic models are often appropriate when molecule counts are high enough that smooth concentration changes are a useful approximation. Low-copy-number systems and event-level random timing are better motivations for stochastic simulation. Reachability enumeration is a different modeling problem."
