@@ -6,13 +6,32 @@ theme:
   name: material
   logo: images/logo.png
 
-# The deck tools are node scripts, and npm installs their dependencies right
-# here under docs/.  Everything under docs/ is copied verbatim into gh-pages,
-# so without this a deploy would publish ~84 npm packages to the public site,
-# and their READMEs break `mkdocs build --strict` as broken-link warnings.
+# Everything under docs/ is copied verbatim into gh-pages, so anything that
+# lives here for the convenience of being beside the thing it builds would
+# otherwise be served as part of the site.  The site is what a student reads;
+# how it is authored is not part of it, and a public repository is already the
+# right place to read that.  Excluded here, still in the repository.
+#
+# Two of these would also misbehave if served: npm installs the deck tools'
+# dependencies under docs/, so a deploy would publish ~84 packages whose
+# READMEs break `mkdocs build --strict`, and an .md file under lectures/
+# becomes a real page in the search index rather than an unlisted file.
 exclude_docs: |
-  lectures/tools/node_modules/
+  lectures/AUTHORING.txt
+  lectures/style/FIGURE-CONTRACT.md
+  lectures/style/guide.html
+  lectures/tools/
+  lectures/sync-engine.sh
+  lectures/lecture-deck.txt
+  lectures/c6/sync-from-c6.sh
+  lectures/140L/*/build.py
+  cheatsheets/AUTHORING.txt
+  cheatsheets/*.mjs
+  cheatsheets/src/
+  exam_review/sync-review.sh
+  exam_review/lecture-deck.txt
   protocols/GENERATED.md
+  protocols/check_timing.mjs
   protocols/sync-from-c6.sh
 
 nav:
